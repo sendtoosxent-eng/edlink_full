@@ -8,13 +8,18 @@ use App\Services\PublicImageStorage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
+use ZipArchive;
 
 class PlatformLandingPageController extends Controller
 {
     public function edit(): View
     {
-        return view('platform.website.edit', ['landing' => LandingPageSetting::values()]);
+        return view('platform.website.edit', [
+            'landing' => LandingPageSetting::values(),
+            'androidReleaseAvailable' => Storage::disk('local')->exists(AndroidDownloadController::PATH),
+        ]);
     }
 
     public function update(Request $request, PublicImageStorage $images): RedirectResponse
@@ -46,6 +51,32 @@ class PlatformLandingPageController extends Controller
         foreach (LandingPageSetting::assetKeys() as $key) {
             $rules[$key] = ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'];
         }
+        $rules['android_apk'] = [
+            'nullable',
+            'file',
+            'max:204800',
+            function ($attribute, $file, $fail) {
+                if (strtolower($file->getClientOriginalExtension()) !== 'apk') {
+                    $fail('Choose an Android APK file.');
+
+                    return;
+                }
+
+                $archive = new ZipArchive;
+                if ($archive->open($file->getRealPath()) !== true) {
+                    $fail('The uploaded file is not a valid APK archive.');
+
+                    return;
+                }
+
+                $hasManifest = $archive->locateName('AndroidManifest.xml') !== false;
+                $archive->close();
+
+                if (! $hasManifest) {
+                    $fail('The APK is missing AndroidManifest.xml.');
+                }
+            },
+        ];
         $data = $request->validate($rules);
         foreach ($textKeys as $key) {
             if (array_key_exists($key, $data)) {
@@ -61,6 +92,18 @@ class PlatformLandingPageController extends Controller
             LandingPageSetting::updateOrCreate(['key' => $key], ['value' => $newPath]);
             if ($current && str_starts_with($current, 'landing-page/')) {
                 $images->deleteReplacement($current, $newPath);
+            }
+        }
+        if ($request->hasFile('android_apk')) {
+            $stream = fopen($request->file('android_apk')->getRealPath(), 'rb');
+            try {
+                $stored = Storage::disk('local')->put(AndroidDownloadController::PATH, $stream);
+            } finally {
+                fclose($stream);
+            }
+
+            if (! $stored) {
+                return back()->withErrors(['android_apk' => 'The APK could not be saved. Please try again.'])->withInput();
             }
         }
         PlatformAuditLog::create(['platform_admin_id' => Auth::guard('platform')->id(), 'event' => 'platform.website.updated', 'metadata' => ['fields' => array_keys($data)], 'ip_address' => $request->ip(), 'user_agent' => str($request->userAgent() ?? '')->limit(500)->toString() ?: null]);
