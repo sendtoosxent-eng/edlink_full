@@ -1,13 +1,13 @@
 <div wire:poll.2s.visible class="messages-workspace flex min-h-0 w-full flex-1 flex-col gap-3" x-data="{ uploading: false }"
     x-on:livewire-upload-start="uploading = true" x-on:livewire-upload-finish="uploading = false" x-on:livewire-upload-error="uploading = false" x-on:livewire-upload-cancel="uploading = false">
     <header class="relative shrink-0 overflow-hidden rounded-2xl p-4 text-white shadow-lg ring-2 ring-yellow-400/20" style="background: linear-gradient(135deg, #252641 0%, #3a3d6b 100%);">
-        <div class="relative z-10 flex flex-wrap items-center justify-between gap-3">
-            <div class="min-w-0 flex-1">
-                <h1 class="text-2xl font-bold tracking-tight text-amber-300">Messages</h1>
-                <p class="mt-1 text-sm leading-relaxed text-slate-400">Private conversations with people at {{ $user->school->name }}.</p>
+        <div class="messages-welcome relative z-10 flex items-center justify-between gap-4">
+            <div class="messages-welcome-copy min-w-0 flex-1">
+                <h1 class="mt-1 text-2xl font-bold tracking-tight text-amber-300">Messages</h1>
+                <p class="mt-1 max-w-2xl text-sm leading-relaxed text-slate-300">Private conversations with people at {{ $user->school->name }}.</p>
             </div>
-            <div class="shrink-0 text-right">
-                <span class="inline-flex items-center gap-2 text-xs text-slate-300" wire:offline.class="hidden"><span class="h-2 w-2 rounded-full bg-emerald-400"></span>Auto updates · every 2 seconds</span>
+            <div class="messages-welcome-status shrink-0">
+                <span class="inline-flex items-center gap-2 text-xs text-slate-200" wire:offline.class="hidden"><span class="h-2 w-2 rounded-full bg-emerald-400"></span>Auto updates · every 2 seconds</span>
                 <span wire:offline class="block text-xs text-amber-300">You’re offline. Reconnect to chat.</span>
             </div>
         </div>
@@ -18,7 +18,6 @@
     <div class="grid min-h-0 flex-1 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm md:grid-cols-[280px_minmax(0,1fr)]">
         <aside class="min-h-0 flex-col border-r border-slate-100 {{ $peer ? 'hidden md:flex' : 'flex' }}">
             <div class="border-b border-slate-100 p-4">
-                <h2 class="font-semibold text-slate-900">Your school</h2>
                 <label for="chat-search" class="sr-only">Find someone by name</label>
                 <input id="chat-search" type="search" wire:model.live.debounce.300ms="search" placeholder="Find someone by name…" maxlength="100" class="mt-3 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm focus:border-amber-400 focus:outline-none">
                 <p class="mt-2 text-xs text-slate-400">Recent chats first. Search to find more people.</p>
