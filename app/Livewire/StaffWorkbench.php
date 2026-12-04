@@ -215,7 +215,30 @@ class StaffWorkbench extends Component
                 ->leftJoin('subjects', 'subjects.id', '=', 'timetable_slots.subject_id')
                 ->leftJoin('school_classes', 'school_classes.id', '=', 'timetable_slots.school_class_id')
                 ->leftJoin('streams', 'streams.id', '=', 'timetable_slots.stream_id')
-                ->where('timetable_slots.school_id', $school->id)->whereIn('timetable_slots.user_id', \App\Support\TeacherAcademicScope::teachingOwnerIds($user))
+                ->where('timetable_slots.school_id', $school->id)
+                ->where(function ($query) use ($user, $assignments, $classTeacherClasses) {
+                    // Prefer the explicit teacher/cover assignment. Older timetable
+                    // rows may not have a user_id, so resolve those from the
+                    // teacher's subject allocation or class-teacher responsibility.
+                    $query->whereIn('timetable_slots.user_id', TeacherAcademicScope::teachingOwnerIds($user));
+
+                    if ($assignments->isNotEmpty() || $classTeacherClasses->isNotEmpty()) {
+                        $query->orWhere(function ($unassigned) use ($assignments, $classTeacherClasses) {
+                            $unassigned->whereNull('timetable_slots.user_id')->where(function ($scope) use ($assignments, $classTeacherClasses) {
+                                foreach ($assignments as $assignment) {
+                                    $scope->orWhere(function ($pair) use ($assignment) {
+                                        $pair->where('timetable_slots.school_class_id', $assignment->school_class_id)
+                                            ->where('timetable_slots.subject_id', $assignment->subject_id);
+                                    });
+                                }
+
+                                if ($classTeacherClasses->isNotEmpty()) {
+                                    $scope->orWhereIn('timetable_slots.school_class_id', $classTeacherClasses->pluck('id'));
+                                }
+                            });
+                        });
+                    }
+                })
                 ->when($term, fn ($query) => $query->where('timetable_slots.term_id', $term->id))
                 ->where('timetable_slots.day_of_week', now()->format('l'))->orderBy('timetable_slots.starts_at')
                 ->get(['timetable_slots.starts_at', 'timetable_slots.ends_at', 'timetable_slots.label', 'subjects.name as subject', 'school_classes.name as class', 'streams.name as stream']);

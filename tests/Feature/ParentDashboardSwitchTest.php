@@ -7,6 +7,8 @@ use App\Models\FeePayment;
 use App\Models\School;
 use App\Models\SchoolClass;
 use App\Models\Student;
+use App\Models\StudentCategory;
+use App\Models\StudentEnrolment;
 use App\Models\Subject;
 use App\Models\Term;
 use App\Models\User;
@@ -95,4 +97,24 @@ it('does not allow a parent to select an unrelated learner', function () {
     $this->actingAs($this->parent)->get(route('portal.home', ['student' => $stranger->id]))
         ->assertOk()->assertDontSee('Unrelated Child')->assertSee('Alice receipt');
     $this->get(route('my-results', ['student' => $stranger->id]))->assertNotFound();
+});
+
+it('shows today timetable from the learner record when the term enrolment class is stale', function () {
+    $child = $this->children[0];
+    $staleClass = SchoolClass::create(['school_id' => $this->school->id, 'name' => 'Previous Class', 'education_stage' => 'primary']);
+    $category = StudentCategory::create(['school_id' => $this->school->id, 'name' => 'Day']);
+    StudentEnrolment::create([
+        'school_id' => $this->school->id, 'student_id' => $child->id, 'term_id' => $this->term->id,
+        'school_class_id' => $staleClass->id, 'student_category_id' => $category->id,
+        'status' => 'active', 'enrolled_at' => today(),
+    ]);
+    $subject = Subject::create(['school_id' => $this->school->id, 'name' => 'Reading', 'code' => 'READ']);
+    DB::table('timetable_slots')->insert([
+        'school_id' => $this->school->id, 'term_id' => $this->term->id, 'school_class_id' => $child->school_class_id,
+        'subject_id' => $subject->id, 'day_of_week' => now()->format('l'), 'starts_at' => '09:00', 'ends_at' => '10:00',
+        'created_at' => now(), 'updated_at' => now(),
+    ]);
+
+    $this->actingAs($this->parent)->get(route('portal.home', ['student' => $child->id]))
+        ->assertOk()->assertSee('Reading')->assertSee('09:00');
 });

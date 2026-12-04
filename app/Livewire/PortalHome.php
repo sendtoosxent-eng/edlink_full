@@ -148,10 +148,28 @@ class PortalHome extends Component
             ->select('subjects.name', DB::raw('round(avg(exam_marks.score / exam_papers.maximum_score * 100), 1) as average'))
             ->groupBy('subjects.id', 'subjects.name')->orderBy('subjects.name')->get() : collect();
 
-        $timetable = $student && $term ? DB::table('timetable_slots')->leftJoin('subjects', 'subjects.id', '=', 'timetable_slots.subject_id')
-            ->where('timetable_slots.school_id', $school->id)->where('timetable_slots.term_id', $term->id)
-            ->where('timetable_slots.school_class_id', $resultClassId)->where('day_of_week', now()->format('l'))
-            ->orderBy('starts_at')->get(['starts_at', 'ends_at', 'label', 'subjects.name as subject']) : collect();
+        $timetable = collect();
+        if ($student && $term) {
+            $loadTimetable = function (int $classId) use ($school, $term, $resultStreamId) {
+                return DB::table('timetable_slots')->leftJoin('subjects', 'subjects.id', '=', 'timetable_slots.subject_id')
+                    ->where('timetable_slots.school_id', $school->id)->where('timetable_slots.term_id', $term->id)
+                    ->where('timetable_slots.school_class_id', $classId)
+                    ->where(function ($query) use ($resultStreamId) {
+                        $query->whereNull('timetable_slots.stream_id')
+                            ->when($resultStreamId, fn ($stream) => $stream->orWhere('timetable_slots.stream_id', $resultStreamId));
+                    })
+                    ->where('timetable_slots.day_of_week', now()->format('l'))
+                    ->orderBy('timetable_slots.starts_at')
+                    ->get(['starts_at', 'ends_at', 'label', 'subjects.name as subject']);
+            };
+
+            // Prefer the term enrolment, but recover gracefully when legacy data
+            // has not been backfilled and the learner record still has the class.
+            $timetable = $resultClassId ? $loadTimetable((int) $resultClassId) : collect();
+            if ($timetable->isEmpty() && $student->school_class_id && (int) $student->school_class_id !== (int) $resultClassId) {
+                $timetable = $loadTimetable((int) $student->school_class_id);
+            }
+        }
 
         $fees = [
             'expected' => $student && $term ? $student->totalDue($term) : 0,
