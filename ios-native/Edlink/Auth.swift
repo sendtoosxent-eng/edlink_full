@@ -197,24 +197,42 @@ struct SignInView: View {
 }
 
 struct AuthPage<Header: View, Content: View>: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var keyboardVisible = false
     let heroHeight: CGFloat
     @ViewBuilder let header: () -> Header
     @ViewBuilder let content: () -> Content
     var body: some View {
         GeometryReader { geometry in
+            let expandedHeight = min(heroHeight, max(180, geometry.size.height * 0.49))
+            let compactHeight = min(96, max(76, geometry.size.height * 0.16))
             ScrollView(showsIndicators: false) {
                 VStack(spacing: 0) {
                     ZStack(alignment: .topTrailing) {
                         Circle().fill(Brand.gold.opacity(0.16)).frame(width: 190, height: 190).offset(x: 70, y: -100)
                         Circle().stroke(Brand.gold.opacity(0.18), lineWidth: 9).frame(width: 54, height: 54).frame(maxWidth: .infinity, alignment: .leading).offset(x: -18, y: 90)
-                        VStack(spacing: 0) { header() }.padding(.horizontal, 24).frame(maxWidth: .infinity)
-                    }.frame(height: min(heroHeight, max(180, geometry.size.height * 0.49)), alignment: .top).clipped()
+                        VStack(spacing: 0) { header() }
+                            .padding(.horizontal, 24)
+                            .padding(.top, keyboardVisible ? 14 : 0)
+                            .frame(maxWidth: .infinity)
+                            .scaleEffect(keyboardVisible ? 0.72 : 1, anchor: .top)
+                            .opacity(keyboardVisible ? 0.9 : 1)
+                    }
+                    .frame(height: keyboardVisible ? compactHeight : expandedHeight, alignment: .top)
+                    .clipped()
                     VStack(alignment: .leading, spacing: 0) { content() }.environment(\.colorScheme, .light).padding(.horizontal, 20).padding(.top, 12).padding(.bottom, 24).frame(maxWidth: 500)
-                        .frame(maxWidth: .infinity).frame(minHeight: max(300, geometry.size.height - min(heroHeight, max(180, geometry.size.height * 0.49))), alignment: .top)
+                        .frame(maxWidth: .infinity).frame(minHeight: max(300, geometry.size.height - (keyboardVisible ? compactHeight : expandedHeight)), alignment: .top)
                         .background(.white).overlay(alignment: .top) { SheetCurve().fill(.white).frame(height: 56).offset(y: -55).allowsHitTesting(false) }
                 }.frame(minHeight: geometry.size.height)
-            }.scrollBounceBehavior(.basedOnSize).scrollDismissesKeyboard(.interactively)
-        }.background(Brand.navy.ignoresSafeArea()).ignoresSafeArea(.container, edges: .bottom)
+            }
+            .scrollBounceBehavior(.basedOnSize)
+            .scrollDismissesKeyboard(.interactively)
+            .animation(reduceMotion ? nil : .easeInOut(duration: 0.24), value: keyboardVisible)
+        }
+        .background(Brand.navy.ignoresSafeArea())
+        .ignoresSafeArea(.container, edges: .bottom)
+        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { _ in keyboardVisible = true }
+        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in keyboardVisible = false }
     }
 }
 struct AuthField: View {

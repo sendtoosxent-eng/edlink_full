@@ -15,6 +15,8 @@ struct Ionicon: View {
         "trophy-outline": 62978,
         "wallet": 63013,
         "wallet-outline": 63014,
+        "chatbubble": 61974,
+        "chatbubble-outline": 61975,
         "person": 62629,
         "person-outline": 62636
     ]

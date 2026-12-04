@@ -10,7 +10,7 @@ import { AuthLayout } from './AuthLayout';
 export function SchoolScreen({ school, error, busy, onChange, onBack, onContinue }: { school: string; error: string; busy: boolean; onChange: (value: string) => void; onBack: () => void; onContinue: () => void }) {
   const styles = useThemedStyles(baseStyles);
   const [focused, setFocused] = useState(false);
-  return <AuthLayout showFooter={false} eyebrow="innovating paperless learning" heroTitle="Find your school" heroSubtitle="Connect securely to your school workspace before signing in.">
+  return <AuthLayout showFooter={false} eyebrow="" heroTitle="Find your school" heroSubtitle="Connect securely to your school workspace before signing in.">
     <View style={styles.form}>
       <Text style={styles.title}>Enter your school number</Text><Text style={styles.lead}>Use the number provided by your school administrator. We’ll load the correct school name and logo for you.</Text>
       <Text style={styles.label}>School number</Text><View style={[styles.field, !!error && styles.fieldError, focused && styles.fieldFocused]}><View style={styles.fieldIcon}><SchoolIllustration /></View><TextInput onFocus={() => setFocused(true)} onBlur={() => setFocused(false)} accessibilityLabel="School number" value={school} onChangeText={value => onChange(value.toUpperCase())} placeholder="e.g. EDL-4K9P2" placeholderTextColor="#85838B" autoCapitalize="characters" autoCorrect={false} returnKeyType="go" onSubmitEditing={onContinue} style={styles.input} />{school ? <Pressable accessibilityLabel="Clear school number" onPress={() => onChange('')} hitSlop={10}><Ionicons name="close-circle" size={20} color={colors.muted} /></Pressable> : null}</View>

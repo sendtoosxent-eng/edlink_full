@@ -3,7 +3,7 @@ import SwiftUI
 @MainActor final class AppNavigation: ObservableObject {
     @Published var active = "home"
     func isRoot(_ route: String, role: String) -> Bool {
-        let roots = role == "teacher" ? ["home", "attendance", "homework", "profile"] : role == "student" ? ["home", "homework", "results", "profile"] : ["home", "attendance", "payments", "profile"]
+        let roots = role == "teacher" ? ["home", "attendance", "homework", "messages", "profile"] : role == "student" ? ["home", "homework", "results", "messages", "profile"] : ["home", "attendance", "payments", "messages", "profile"]
         return roots.contains(route)
     }
 }
@@ -13,9 +13,9 @@ struct MainTabs: View {
     @StateObject private var navigation = AppNavigation()
     @Namespace private var indicator
     private var tabs: [(String, String, String)] {
-        if session.isTeacher { return [("home", "Home", "home"), ("attendance", "Attendance", "calendar"), ("homework", "Homework", "book"), ("profile", "Profile", "person")] }
-        if session.role == "student" { return [("home", "Home", "home"), ("homework", "Homework", "book"), ("results", "Results", "trophy"), ("profile", "Profile", "person")] }
-        return [("home", "Home", "home"), ("attendance", "Attendance", "calendar"), ("payments", "Payments", "wallet"), ("profile", "Profile", "person")]
+        if session.isTeacher { return [("home", "Home", "home"), ("attendance", "Attendance", "calendar"), ("homework", "Homework", "book"), ("messages", "Messages", "chatbubble"), ("profile", "Profile", "person")] }
+        if session.role == "student" { return [("home", "Home", "home"), ("homework", "Homework", "book"), ("results", "Results", "trophy"), ("messages", "Messages", "chatbubble"), ("profile", "Profile", "person")] }
+        return [("home", "Home", "home"), ("attendance", "Attendance", "calendar"), ("payments", "Payments", "wallet"), ("messages", "Messages", "chatbubble"), ("profile", "Profile", "person")]
     }
     var body: some View {
         NavigationStack {
@@ -25,6 +25,7 @@ struct MainTabs: View {
                 case "homework": HomeworkList()
                 case "results": ResultsView()
                 case "payments": PaymentsView()
+                case "messages": DashboardDestination(route: "communications")
                 case "profile": ProfileView()
                 default: DashboardView(previewData: previewData)
                 }

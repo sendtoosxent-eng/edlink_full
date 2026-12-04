@@ -35,6 +35,7 @@ import { SettingsScreen } from './src/screens/app/SettingsScreen';
 import { ProfileScreen } from './src/screens/app/ProfileScreen';
 import { PageIntro as ScreenHeader } from './src/components/PageIntro';
 import { PaymentsScreen } from './src/screens/app/PaymentsScreen';
+import { MessagesScreen } from './src/screens/app/MessagesScreen';
 import { LeaveRequestScreen, NotificationsScreen, TeacherMarksScreen, AddHomeworkScreen, TeacherHomeworkScreen } from './src/screens/app/TeacherToolsScreens';
 
 const TOKEN_KEY = 'edlink.mobile.token';
@@ -128,7 +129,7 @@ function AppContent() {
 function AuthenticatedApp({ token, user, onSignOut, onUserUpdated }: { token: string; user: User; onSignOut: () => Promise<void>; onUserUpdated: (user: User) => void }) {
   const { isDark } = useAppTheme();
   const styles = useThemedStyles(baseStyles);
-  const tabs: Tab[] = user.role === 'teacher' ? ['home', 'attendance', 'homework', 'more'] : user.role === 'student' ? ['home', 'homework', 'results', 'more'] : ['home', 'attendance', 'payments', 'more'];
+  const tabs: Tab[] = user.role === 'teacher' ? ['home', 'attendance', 'homework', 'messages', 'more'] : user.role === 'student' ? ['home', 'homework', 'results', 'messages', 'more'] : ['home', 'attendance', 'payments', 'messages', 'more'];
   const [tab, setTab] = useState<Tab>('home'); const [activeRoot, setActiveRoot] = useState<Tab>('home'); const [children, setChildren] = useState<Student[]>([]); const [studentId, setStudentId] = useState<number>();
   const [unreadNotifications, setUnreadNotifications] = useState(0);
   const [marksPaperId, setMarksPaperId] = useState<number>();
@@ -159,6 +160,7 @@ function AuthenticatedApp({ token, user, onSignOut, onUserUpdated }: { token: st
       {tab === 'homework' && user.role === 'parent' && <Homework childSwitcher={childSwitcher} token={token} user={user} studentId={studentId} isParent={user.role === 'parent'} />}
       {tab === 'results' && <Results childSwitcher={childSwitcher} token={token} user={user} studentId={studentId} isParent={user.role === 'parent'} />}
       {tab === 'payments' && <PaymentsScreen childSwitcher={childSwitcher} token={token} studentId={studentId} isParent={user.role === 'parent'} />}
+      {tab === 'messages' && <MessagesScreen token={token} user={user} />}
       {tab === 'settings' && <SettingsScreen childSwitcher={childSwitcher} user={user} navigate={navigate} onBack={() => setTab('home')} onSignOut={onSignOut} />}
       {tab === 'more' && <ProfileScreen childSwitcher={childSwitcher} onUserUpdated={onUserUpdated} token={token} user={user} studentId={studentId} onSignOut={onSignOut} navigate={setTab} />}
       {tab === 'notifications' && <NotificationsScreen childSwitcher={childSwitcher} token={token} studentId={studentId} onRead={clearUnreadNotifications} onBack={() => setTab('home')} />}

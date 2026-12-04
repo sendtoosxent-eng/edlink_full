@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\V1\HomeworkController;
 use App\Http\Controllers\Api\V1\LessonAbsenceController;
 use App\Http\Controllers\Api\V1\MarksController;
 use App\Http\Controllers\Api\V1\MobileDataController;
+use App\Http\Controllers\Api\V1\MessagesController;
 use App\Http\Controllers\Api\V1\NativeTeacherToolsController;
 use App\Http\Controllers\Api\V1\TeacherDirectoryController;
 use App\Http\Controllers\Api\V1\TeacherReportsController;
@@ -31,6 +32,10 @@ Route::prefix('v1')->middleware('throttle:api')->group(function () {
         Route::get('events', [MobileDataController::class, 'events']);
         Route::get('announcements', [MobileDataController::class, 'announcements']);
         Route::get('notifications', [MobileDataController::class, 'notifications'])->name('api.mobile.notifications.index');
+        Route::get('messages', [MessagesController::class, 'index']);
+        Route::get('messages/contacts', [MessagesController::class, 'contacts']);
+        Route::get('messages/{peer}', [MessagesController::class, 'conversation'])->whereNumber('peer');
+        Route::post('messages/{peer}', [MessagesController::class, 'send'])->whereNumber('peer')->middleware('throttle:30,1');
         Route::post('notifications/read', [MobileDataController::class, 'markNotificationsRead'])->name('api.mobile.notifications.read');
         Route::get('results', [MobileDataController::class, 'results']);
         Route::get('payments', [MobileDataController::class, 'payments'])->name('api.mobile.payments');

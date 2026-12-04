@@ -17,6 +17,7 @@ type IoniconsName = React.ComponentProps<typeof Ionicons>['name'];
 
 const TAB_CONFIG: Record<AppTab, { label: string; activeIcon: IoniconsName; inactiveIcon: IoniconsName }> = {
   settings: { label: 'Settings', activeIcon: 'settings', inactiveIcon: 'settings-outline' },
+  messages: { label: 'Messages', activeIcon: 'chatbubbles', inactiveIcon: 'chatbubbles-outline' },
   teacher_communications: { label: 'Communications', activeIcon: 'chatbubbles', inactiveIcon: 'chatbubbles-outline' },
   daily_attendance: { label: 'Daily register', activeIcon: 'checkbox', inactiveIcon: 'checkbox-outline' },
   subject_attendance: { label: 'Subject register', activeIcon: 'book', inactiveIcon: 'book-outline' },

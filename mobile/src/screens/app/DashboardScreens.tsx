@@ -13,7 +13,7 @@ import { colors, radius, shadows } from '../../theme/index';
 import { ACCESS_SECTIONS, toolSection } from './TeacherAccessScreen';
 import type { Dashboard, User } from '../../types';
 
-export type AppTab = 'settings' | 'teacher_communications' | 'daily_attendance' | 'subject_attendance' | 'attendance_reports' | 'student_schedule' | 'student_calendar' | 'teacher_schedule' | 'class_students' | 'class_access' | 'teaching_access' | 'reports_access' | 'school_access' | 'home' | 'attendance' | 'homework' | 'results' | 'payments' | 'more' | 'notifications' | 'leave' | 'add_marks' | 'view_marks' | 'teacher_results' | 'add_homework';
+export type AppTab = 'settings' | 'messages' | 'teacher_communications' | 'daily_attendance' | 'subject_attendance' | 'attendance_reports' | 'student_schedule' | 'student_calendar' | 'teacher_schedule' | 'class_students' | 'class_access' | 'teaching_access' | 'reports_access' | 'school_access' | 'home' | 'attendance' | 'homework' | 'results' | 'payments' | 'more' | 'notifications' | 'leave' | 'add_marks' | 'view_marks' | 'teacher_results' | 'add_homework';
 
 type Lesson = Dashboard['next_lesson'];
 type DashboardUser = User & { onSignOut?: () => Promise<void>; navigate?: (tab: AppTab) => void; nextLesson?: Lesson; unreadNotifications?: number };

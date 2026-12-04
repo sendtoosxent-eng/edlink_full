@@ -29,6 +29,7 @@ class ChatAccess
             abort_unless($school, 403);
             $user->school_id = $school->id;
             $user->role = $school->pivot->role;
+            $user->designation_id = $school->pivot->designation_id;
         }
         abort_unless($user->school_id && $user->canLogin() && $user->school?->isLicenceUsable() && ! $user->school->isExpiredDemo(), 403);
 

@@ -10,7 +10,7 @@ type Controls = { onNext: () => void; onBack?: () => void; onSkip?: () => void }
 const BRAND = { navy: '#0B132B', gold: '#EFB000', white: '#FFFFFF', muted: '#707785' };
 
 // Increase to move the white curve lower; decrease to move it higher.
-const CURVE_OFFSET = 26;
+const CURVE_OFFSET = 27;
 
 type OnboardingProps = Controls & {
   index: number;
