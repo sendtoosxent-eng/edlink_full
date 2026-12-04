@@ -196,6 +196,15 @@
                         <span class="font-mono text-sm font-black">UGX {{ number_format($payment->amount, 2) }}</span>
                     </div>
 
+                    <div class="rounded-lg border border-blue-200 bg-blue-50/70 p-3">
+                        <p class="mb-1.5 text-[10px] font-extrabold uppercase tracking-wider text-blue-800">Applied to terms</p>
+                        @forelse($payment->allocations->sortBy(fn ($allocation) => [$allocation->term?->year, $allocation->term?->term_number]) as $allocation)
+                            <div class="flex justify-between gap-3 py-0.5 text-[11px] text-slate-700"><span>{{ $allocation->term?->name }} {{ $allocation->term?->year }}</span><span class="font-mono font-bold">UGX {{ number_format((float) $allocation->amount, 2) }}</span></div>
+                        @empty
+                            <div class="text-[11px] text-slate-600">{{ $payment->term?->name }} {{ $payment->term?->year }} · awaiting payment approval</div>
+                        @endforelse
+                    </div>
+
                     <!-- Balance Display -->
                     <div class="border-t-2 border-slate-900 pt-2.5 flex justify-between items-center text-xs">
                         <span class="font-extrabold text-slate-900">REMAINING BALANCE:</span>

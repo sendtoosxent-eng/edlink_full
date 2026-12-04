@@ -18,13 +18,13 @@ class FeeAdjustments extends Component
 
     public function mount(): void
     {
-        abort_unless(Auth::user()->hasPermission('finance.adjustments'), 403);
+        abort_unless(Auth::user()->hasPermission('finance.adjustments.approve'), 403);
     }
 
     public function reviewAdjustment(int $adjustmentId, string $decision): void
     {
         $user = Auth::user();
-        abort_unless($user->hasPermission('finance.adjustments'), 403);
+        abort_unless($user->hasPermission('finance.adjustments.approve'), 403);
         abort_unless(in_array($decision, ['approved', 'rejected'], true), 422);
         $term = $user->school->currentTerm();
 
@@ -42,6 +42,8 @@ class FeeAdjustments extends Component
             $adjustment = StudentFeeAdjustment::where('school_id', $user->school_id)
                 ->where('term_id', $term->id)->lockForUpdate()->findOrFail($adjustmentId);
 
+            abort_if($adjustment->requested_by === $user->id, 403, 'A different authorized user must review this fee adjustment.');
+
             if ($adjustment->status !== 'pending') {
                 return false;
             }
@@ -51,6 +53,9 @@ class FeeAdjustments extends Component
                 $approved = (float) $student->feeAdjustments()->where('term_id', $term->id)
                     ->where('status', 'approved')->sum('amount');
                 if ($baseFee <= 0 || (float) $adjustment->amount <= 0 || $approved + (float) $adjustment->amount > $baseFee) {
+                    return false;
+                }
+                if ($adjustment->calculation_type === 'final_fee' && $approved > 0) {
                     return false;
                 }
             }

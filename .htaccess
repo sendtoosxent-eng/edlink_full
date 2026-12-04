@@ -1,6 +1,12 @@
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
+    # Hide credentials, repository metadata and editor files; preserve ACME.
+    RewriteRule (^|/)\.(?!well-known(?:/|$)) - [F,L,NC]
+    # Uploaded files must never execute as server-side scripts.
+    RewriteRule ^(?:public/)?storage/.*\.(?:php[0-9]*|phtml|phar|cgi|pl)(?:/|$) - [F,L,NC]
+
+
     # Keep certificate validation available to Hostinger/Let's Encrypt.
     RewriteRule ^\.well-known/ - [L]
 

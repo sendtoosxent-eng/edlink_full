@@ -104,6 +104,10 @@ class DoubleEntryService
             $journal->update(['status' => 'posted', 'posted_by' => $userId, 'posted_at' => now()]);
             if ($journal->source_type === StudentFeeAssessment::class && $journal->source_id) {
                 StudentFeeAssessment::where('school_id', $journal->school_id)->whereKey($journal->source_id)->update(['status' => 'posted', 'posted_at' => now()]);
+                app(StudentReceivablesService::class)->applyAdvanceToAssessment(
+                    StudentFeeAssessment::where('school_id', $journal->school_id)->findOrFail($journal->source_id),
+                    $userId,
+                );
             }
             AuditLog::record($journal->school_id, 'accounting.journal.posted', $journal);
 

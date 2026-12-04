@@ -199,7 +199,7 @@ class StudentTermReport extends Component
 
     protected function gradesFor(Student $student, Exam $exam, Term $term, array $settings): Collection
     {
-        $scales = GradingScale::where('school_id', $student->school_id)->where('education_stage', $exam->schoolClass->education_stage)->orderByDesc('minimum_percentage')->get();
+        $scales = \App\Services\Curriculum\LegacyBridge::examBands($exam);
         $marks = StageAssessmentCalculator::marks($student, $term, $settings, $exam, $this->isPortalUser());
         $user = Auth::user();
         if (TeacherAcademicScope::isTeacher($user) && ! TeacherAcademicScope::classIds($user)->contains($exam->school_class_id)) {
@@ -286,6 +286,9 @@ class StudentTermReport extends Component
         $students = $this->studentsQuery()->with('schoolClass')->get();
         $exams = $this->examsQuery()->with(['schoolClass', 'stream'])->get();
         $student = $this->studentId !== '' ? $this->studentsQuery()->with(['schoolClass', 'stream', 'guardians'])->find($this->studentId) : null;
+        if ($student && $term && \App\Services\Curriculum\Summary::applies($student, $term) && $this->examId === '') {
+            return view('livewire.curriculum.learner-report', ['report' => app(\App\Services\Curriculum\Reports::class)->learner($student, $term), 'students' => $students, 'terms' => Term::where('school_id', $school->id)->orderByDesc('year')->orderByDesc('id')->get()])->title('Curriculum progress report');
+        }
         $exam = $this->examId !== '' ? $this->examsQuery()->with(['schoolClass', 'stream'])->find($this->examId) : null;
         $settings = StageReportSettings::get($school->id, SchoolAcademicSetup::stagesFor($school)[0]);
         $grades = collect();
@@ -336,7 +339,7 @@ class StudentTermReport extends Component
         $average = $calculationGrades->isEmpty() ? null : StageAssessmentCalculator::weightedAverage($calculationGrades);
         $examColumns = $grades->flatMap(fn ($grade) => $grade->assessments)
             ->unique('exam_id')->sortBy('name')->values();
-        $gradingScales = GradingScale::where('school_id', $school->id)->where('education_stage', $settings['stage'])->orderByDesc('minimum_percentage')->get();
+        $gradingScales = $exam ? \App\Services\Curriculum\LegacyBridge::examBands($exam) : GradingScale::where('school_id', $school->id)->where('education_stage', $settings['stage'])->orderByDesc('minimum_percentage')->get();
         $overallScale = $average !== null ? $gradingScales->first(fn ($scale) => $average >= (float) $scale->minimum_percentage && $average <= (float) $scale->maximum_percentage) : null;
         $teacherRemarks = $grades->isEmpty() ? 'No approved results are available for this examination.' : trim(($overallScale?->remark ?? 'Keep working consistently in every subject.').' Overall result: '.($average >= $settings['pass'] ? 'Pass.' : 'Below the configured pass mark.'));
         $issueDate = $term?->closed_at ?? now();

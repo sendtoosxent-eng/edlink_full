@@ -55,7 +55,7 @@
             <a href="{{ route('reports.student-term-report.show', [$student, $latestReport['exam_id']]) }}" target="_blank" rel="noopener" class="rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-bold text-white hover:bg-slate-700">View report</a>
         @endif
         <button type="button" @click="openTab('academics')" class="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50">View academic progress</button>
-        @if($student->isActive() && (auth()->user()->hasPermission('finance.payments') || auth()->user()->hasPermission('finance.adjustments')))
+        @if($student->isActive() && (auth()->user()->hasPermission('finance.payments') || auth()->user()->hasPermission('finance.adjustments.request')))
             <a href="{{ route('fee-payments.index', ['student' => $student->id]) }}" wire:navigate class="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50">View balance</a>
         @elseif($canViewFinance)
             <button type="button" @click="openTab('finance')" class="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50">Financial summary</button>

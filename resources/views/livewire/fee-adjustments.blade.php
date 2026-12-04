@@ -27,7 +27,13 @@
                     <article class="rounded-2xl border border-slate-200 p-4">
                         <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                             <div><h3 class="font-black text-slate-900">{{ $adjustment->student->name }}</h3><p class="mt-1 text-xs text-slate-500">{{ $adjustment->student->admission_no }} · {{ $adjustment->student->schoolClass?->name ?? 'Unassigned' }}</p><p class="mt-2 text-sm font-bold text-violet-700">{{ ucwords(str_replace('_', ' ', $adjustment->type)) }} · Deduction UGX {{ number_format($adjustment->amount) }}</p><p class="mt-1 text-xs text-slate-600">{{ $adjustment->reason }}</p><p class="mt-2 text-[10px] text-slate-400">Request #{{ $adjustment->id }} · Submitted by {{ $adjustment->requester?->name ?? 'Former user' }} · {{ $adjustment->created_at->diffForHumans() }}</p></div>
-                            <div class="flex shrink-0 gap-2"><button wire:click="reviewAdjustment({{ $adjustment->id }}, 'approved')" wire:confirm="Approve this fee adjustment?" class="rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-black text-white">Approve</button><button wire:click="reviewAdjustment({{ $adjustment->id }}, 'rejected')" wire:confirm="Reject this fee adjustment?" class="rounded-xl bg-rose-50 px-4 py-2.5 text-xs font-black text-rose-700">Reject</button></div>
+                            <div class="flex shrink-0 gap-2">
+                                @if($adjustment->requested_by === auth()->id())
+                                    <span class="rounded-xl bg-amber-50 px-4 py-2.5 text-xs font-bold text-amber-800">Awaiting another approver</span>
+                                @else
+                                    <button wire:click="reviewAdjustment({{ $adjustment->id }}, 'approved')" wire:confirm="Approve this fee adjustment?" class="rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-black text-white">Approve</button><button wire:click="reviewAdjustment({{ $adjustment->id }}, 'rejected')" wire:confirm="Reject this fee adjustment?" class="rounded-xl bg-rose-50 px-4 py-2.5 text-xs font-black text-rose-700">Reject</button>
+                                @endif
+                            </div>
                         </div>
                     </article>
                 @endforeach

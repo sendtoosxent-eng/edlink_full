@@ -50,7 +50,8 @@ it('keeps a requested adjustment out of the balance until an administrator appro
     expect($adjustment->status)->toBe('pending')
         ->and($student->fresh()->totalDue($term))->toBe(800000.0);
 
-    Livewire::actingAs($admin)->test(FeeAdjustments::class)
+    $reviewer = User::factory()->create(['school_id' => $school->id, 'role' => 'admin']);
+    Livewire::actingAs($reviewer)->test(FeeAdjustments::class)
         ->call('reviewAdjustment', $adjustment->id, 'approved')
         ->assertHasNoErrors();
 
@@ -69,7 +70,7 @@ it('keeps a requested adjustment out of the balance until an administrator appro
         ->and(AuditLog::where('event', 'finance.fee_adjustment.cancelled')->exists())->toBeTrue();
 });
 
-it('shows requested fee adjustments in reconciliation transactions and confirms them there', function () {
+it('reviews requested fee adjustments from the dedicated approval screen', function () {
     extract(feeAdjustmentFixture('reconciliation-adjustment-school'));
 
     $adjustment = StudentFeeAdjustment::create([
@@ -85,22 +86,16 @@ it('shows requested fee adjustments in reconciliation transactions and confirms 
         'status' => 'pending',
     ]);
 
-    $this->actingAs($admin)->get(route('accounting.reconciliations'))
-        ->assertOk()
-        ->assertSee('ADJ-'.$adjustment->id)
-        ->assertSee('Awaiting confirmation')
-        ->assertSee('Confirm');
-
-    $this->actingAs($admin)->post(route('accounting.fee-adjustments.review', $adjustment), [
-        'decision' => 'approved',
-        'review_notes' => 'Confirmed during transaction reconciliation.',
-    ])->assertRedirect()->assertSessionHasNoErrors();
+    $this->actingAs($admin)->get(route('fee-adjustments.index'))
+        ->assertOk()->assertSee('Learner One')->assertSee('Awaiting another approver');
+    $reviewer = User::factory()->create(['school_id' => $school->id, 'role' => 'admin']);
+    Livewire::actingAs($reviewer)->test(FeeAdjustments::class)
+        ->call('reviewAdjustment', $adjustment->id, 'approved')->assertHasNoErrors();
 
     expect($adjustment->fresh()->status)->toBe('approved')
-        ->and($adjustment->fresh()->reviewed_by)->toBe($admin->id)
+        ->and($adjustment->fresh()->reviewed_by)->toBe($reviewer->id)
         ->and($student->fresh()->totalDue($term))->toBe(600000.0)
-        ->and(AuditLog::where('event', 'finance.fee_adjustment.approved')
-            ->where('metadata->confirmed_from', 'account_reconciliation')->exists())->toBeTrue();
+        ->and(AuditLog::where('event', 'finance.fee_adjustment.approved')->exists())->toBeTrue();
 });
 
 it('reduces dashboard expected fees only after the adjustment is approved', function () {
@@ -142,7 +137,7 @@ it('allows finance adjustment staff to open the screen, request, and approve an 
     $designation = Designation::create([
         'school_id' => $school->id,
         'name' => 'Finance Adjustments Officer',
-        'permissions' => ['finance.adjustments'],
+        'permissions' => ['finance.adjustments.request', 'finance.adjustments.approve'],
     ]);
     $financeUser = User::factory()->create([
         'school_id' => $school->id,
@@ -150,21 +145,17 @@ it('allows finance adjustment staff to open the screen, request, and approve an 
         'role' => 'bursar',
     ]);
 
-    expect($financeUser->hasPermission('finance.adjustments'))->toBeTrue()
+    expect($financeUser->hasPermission('finance.adjustments.request'))->toBeTrue()
+        ->and($financeUser->hasPermission('finance.adjustments.approve'))->toBeTrue()
         ->and($financeUser->hasPermission('finance.payments'))->toBeFalse();
     $this->actingAs($financeUser)->get(route('fee-payments.index'))
         ->assertOk()
         ->assertSee('Review Fee Adjustments')
-        ->assertSee('href="'.route('accounting.reconciliations').'#ledger-transactions"', false);
+        ->assertSee('href="'.route('fee-adjustments.index').'"', false);
     $this->actingAs($financeUser)->get(route('fee-adjustments.index'))
         ->assertOk()
         ->assertSee('Fee Adjustments')
         ->assertSee('No fee adjustments are waiting for approval');
-    $this->actingAs($financeUser)->get(route('fee-payments.index', ['screen' => 'adjustments']))
-        ->assertOk()
-        ->assertSee('Fee Adjustments')
-        ->assertSee('No fee adjustments are waiting for approval');
-
     Livewire::actingAs($financeUser)->test(FeePayments::class)
         ->call('openPaymentForm', $student->id)
         ->assertDontSee('Record payment & print receipt')
@@ -176,12 +167,13 @@ it('allows finance adjustment staff to open the screen, request, and approve an 
         ->assertHasNoErrors();
 
     $adjustment = StudentFeeAdjustment::firstOrFail();
-    Livewire::actingAs($financeUser)->test(FeeAdjustments::class)
+    $reviewer = User::factory()->create(['school_id' => $school->id, 'designation_id' => $designation->id, 'role' => 'bursar']);
+    Livewire::actingAs($reviewer)->test(FeeAdjustments::class)
         ->call('reviewAdjustment', $adjustment->id, 'approved')
         ->assertHasNoErrors();
 
     expect($adjustment->fresh()->status)->toBe('approved')
-        ->and($adjustment->fresh()->reviewed_by)->toBe($financeUser->id)
+        ->and($adjustment->fresh()->reviewed_by)->toBe($reviewer->id)
         ->and($student->fresh()->totalDue($term))->toBe(600000.0);
 
     Livewire::actingAs($financeUser)->test(FeePayments::class)
@@ -216,7 +208,7 @@ it('prevents cross-school approval and excessive reductions', function () {
     $otherSchool = School::create(['name' => 'Other School', 'slug' => 'other-adjustment-school']);
     $otherAdmin = User::factory()->create(['school_id' => $otherSchool->id, 'role' => 'admin']);
 
-    Livewire::actingAs($otherAdmin)->test(FeePayments::class)
+    Livewire::actingAs($otherAdmin)->test(FeeAdjustments::class)
         ->call('reviewAdjustment', $adjustment->id, 'approved');
     expect($adjustment->fresh()->status)->toBe('pending');
 
@@ -231,11 +223,12 @@ it('never approves combined adjustments above the initial term fee', function ()
     extract(feeAdjustmentFixture('combined-adjustment-cap-school'));
     $first = StudentFeeAdjustment::create(['school_id' => $school->id, 'student_id' => $student->id, 'term_id' => $term->id, 'requested_by' => $admin->id, 'type' => 'negotiated', 'calculation_type' => 'fixed', 'value' => 500000, 'amount' => 500000, 'reason' => 'First valid reduction for this learner.', 'status' => 'pending']);
     $second = StudentFeeAdjustment::create(['school_id' => $school->id, 'student_id' => $student->id, 'term_id' => $term->id, 'requested_by' => $admin->id, 'type' => 'scholarship', 'calculation_type' => 'fixed', 'value' => 400000, 'amount' => 400000, 'reason' => 'Second reduction that would exceed the initial fee.', 'status' => 'pending']);
+    $reviewer = User::factory()->create(['school_id' => $school->id, 'role' => 'admin']);
 
-    Livewire::actingAs($admin)->test(FeePayments::class)
+    Livewire::actingAs($reviewer)->test(FeeAdjustments::class)
         ->call('reviewAdjustment', $first->id, 'approved')
         ->assertHasNoErrors();
-    Livewire::actingAs($admin)->test(FeePayments::class)
+    Livewire::actingAs($reviewer)->test(FeeAdjustments::class)
         ->call('reviewAdjustment', $second->id, 'approved')
         ->assertHasNoErrors();
 

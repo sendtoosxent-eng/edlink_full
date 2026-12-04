@@ -7,8 +7,9 @@ class DesignationPermissions
     public static function groups(): array
     {
         return [
+            'curriculum' => ['label' => 'Secondary curriculum', 'rights' => ['curriculum.view' => 'View curriculum progress', 'curriculum.manage' => 'Configure curriculum versions and cohorts', 'curriculum.assess' => 'Design and mark assigned assessments', 'curriculum.approve' => 'Independently review assessments', 'curriculum.publish' => 'Publish approved learner progress', 'curriculum.official' => 'Record and verify UNEB result references']],
             'students' => ['label' => 'Students & admissions', 'rights' => ['students.view' => 'View learners', 'students.manage' => 'Register and manage learners', 'students.activities' => 'Manage houses and clubs']],
-            'finance' => ['label' => 'Finance', 'rights' => ['finance.payments' => 'Record payments and receipts', 'finance.adjustments' => 'Request and review individual fee adjustments', 'finance.expenses' => 'Manage expenses', 'finance.ledger' => 'Manage ledger, reversals and reconciliation', 'finance.reports' => 'View financial reports']],
+            'finance' => ['label' => 'Finance', 'rights' => ['finance.payments' => 'Record payments and receipts', 'finance.adjustments.request' => 'Request individual fee adjustments', 'finance.adjustments.approve' => 'Independently approve or reject fee adjustments', 'finance.expenses' => 'Manage expenses', 'finance.ledger' => 'Manage ledger, reversals and reconciliation', 'finance.reports' => 'View financial reports']],
             'accounting' => ['label' => 'Accounting & controls', 'rights' => [
                 'accounting.assessments.generate' => 'Generate current-term fee assessments',
                 'accounting.dashboard.view' => 'View accounting dashboard', 'accounting.accounts.view' => 'View chart of accounts', 'accounting.accounts.manage' => 'Manage chart of accounts',
@@ -34,7 +35,7 @@ class DesignationPermissions
         $defaults = [
             'Class Teacher' => ['attendance.daily', 'attendance.reports', 'academics.events', 'exams.marks', 'exams.results', 'parents.communications', 'reports.view'],
             'Subject Teacher' => ['attendance.subject', 'academics.subjects', 'academics.timetable', 'exams.marks', 'exams.results', 'reports.view'],
-            'Bursar' => ['students.view', 'finance.payments', 'finance.adjustments', 'finance.expenses', 'finance.ledger', 'finance.reports', 'staff.payroll', 'reports.view', 'accounting.dashboard.view', 'accounting.accounts.view', 'accounting.journals.create', 'accounting.journals.submit', 'accounting.ledger.view', 'accounting.reports.view', 'accounting.assets.view', 'accounting.assets.manage', 'accounting.assets.depreciate', 'accounting.reconciliations.manage'],
+            'Bursar' => ['students.view', 'finance.payments', 'finance.adjustments.request', 'finance.adjustments.approve', 'finance.expenses', 'finance.ledger', 'finance.reports', 'staff.payroll', 'reports.view', 'accounting.dashboard.view', 'accounting.accounts.view', 'accounting.journals.create', 'accounting.journals.submit', 'accounting.ledger.view', 'accounting.reports.view', 'accounting.assets.view', 'accounting.assets.manage', 'accounting.assets.depreciate', 'accounting.reconciliations.manage'],
             'Dean of Studies' => ['students.view', 'students.manage', 'attendance.daily', 'attendance.subject', 'attendance.reports', 'academics.classes', 'academics.subjects', 'academics.timetable', 'academics.events', 'academics.promotions', 'exams.setup', 'exams.marks', 'exams.results', 'staff.directory', 'staff.attendance', 'reports.view'],
         ];
 

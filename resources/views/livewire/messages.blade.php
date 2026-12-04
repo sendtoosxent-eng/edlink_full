@@ -97,7 +97,7 @@
                     <label for="chat-body" class="sr-only">Your message</label>
                     <div class="flex items-end gap-2 rounded-2xl border border-slate-200 bg-slate-50 p-2 shadow-sm focus-within:border-amber-400 focus-within:ring-2 focus-within:ring-amber-100">
                         <div class="flex shrink-0 items-center self-end" wire:key="upload-inputs-{{ $uploadRevision }}">
-                            <input id="chat-documents" type="file" wire:model="uploads" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv" class="sr-only" :disabled="uploading" wire:loading.attr="disabled" wire:target="send">
+                            <input id="chat-documents" type="file" wire:model="uploads" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.jpg,.jpeg,.png,.webp,.gif" class="sr-only" :disabled="uploading" wire:loading.attr="disabled" wire:target="send">
                             <label for="chat-documents" title="Attach documents" class="flex h-10 w-9 cursor-pointer items-center justify-center rounded-xl text-slate-500 hover:bg-white hover:text-amber-700"><x-heroicon-o-paper-clip class="h-5 w-5" /><span class="sr-only">Attach documents</span></label>
                             <input id="chat-images" type="file" wire:model="uploads" multiple accept="image/jpeg,image/png,image/webp,image/gif" class="sr-only" :disabled="uploading" wire:loading.attr="disabled" wire:target="send">
                             <label for="chat-images" title="Attach images" class="flex h-10 w-9 cursor-pointer items-center justify-center rounded-xl text-slate-500 hover:bg-white hover:text-amber-700"><x-heroicon-o-photo class="h-5 w-5" /><span class="sr-only">Attach images</span></label>

@@ -5,6 +5,7 @@ use App\Models\AccountingJournal;
 use App\Models\AccountingPeriod;
 use App\Models\AccountMapping;
 use App\Models\FeePayment;
+use App\Models\FeePaymentAllocation;
 use App\Models\FinanceLedgerEntry;
 use App\Models\FinancialAccount;
 use App\Models\FiscalYear;
@@ -111,7 +112,7 @@ it('posts fee assessments, applies receipts to receivables, and defers genuine a
         ->and((float) $receipt->lines()->whereHas('account', fn ($q) => $q->where('code', '1210'))->sum('credit'))->toBe(1000.0)
         ->and((float) $receipt->lines()->whereHas('account', fn ($q) => $q->where('code', '2130'))->sum('credit'))->toBe(200.0)
         ->and($cash->fresh()->balance())->toBe(1200.0)
-        ->and($student->fresh()->totalPaid($term))->toBe(1200.0)
+        ->and($student->fresh()->totalPaid($term))->toBe(1000.0)
         ->and((float) FeePayment::posted()->whereKey($payment->id)->sum('amount'))->toBe(1200.0);
 
     $reversal = app(FinanceLedgerService::class)->reverse($legacy->fresh(), 'Fee payment was recorded in error', $checker->id);
@@ -128,6 +129,49 @@ it('posts fee assessments, applies receipts to receivables, and defers genuine a
     ]);
     $summary = app(AccountingReportService::class)->summary($school->id);
     expect($summary['debits'])->toBe($summary['credits']);
+});
+
+it('allocates annual advance receipts across assessed future terms in order', function () {
+    $school = School::create(['name' => 'Annual Advance School', 'slug' => 'annual-advance-school']);
+    $termOne = Term::create(['school_id' => $school->id, 'name' => 'Term 1', 'year' => now()->year, 'term_number' => 1, 'is_current' => true, 'status' => 'open']);
+    $termTwo = Term::create(['school_id' => $school->id, 'name' => 'Term 2', 'year' => now()->year, 'term_number' => 2, 'status' => 'pending']);
+    $termThree = Term::create(['school_id' => $school->id, 'name' => 'Term 3', 'year' => now()->year, 'term_number' => 3, 'status' => 'pending']);
+    $class = SchoolClass::create(['school_id' => $school->id, 'name' => 'P4']);
+    $category = StudentCategory::create(['school_id' => $school->id, 'name' => 'Day']);
+    $student = Student::create(['school_id' => $school->id, 'school_class_id' => $class->id, 'student_category_id' => $category->id, 'term_id' => $termOne->id, 'name' => 'Annual Learner', 'status' => 'active']);
+    foreach ([$termOne, $termTwo, $termThree] as $term) {
+        StudentEnrolment::create(['school_id' => $school->id, 'student_id' => $student->id, 'term_id' => $term->id, 'school_class_id' => $class->id, 'student_category_id' => $category->id, 'base_fee_amount' => '1000.00', 'status' => 'active', 'enrolled_at' => now()]);
+    }
+    $maker = User::factory()->create(['school_id' => $school->id]);
+    app(StudentReceivablesService::class)->generateAssessments($school, $termOne, $maker->id);
+    $termOneAssessment = AccountingJournal::where('journal_type', 'fee_assessment')->where('term_id', $termOne->id)->firstOrFail();
+    $assessmentReviewer = User::factory()->create(['school_id' => $school->id]);
+    app(DoubleEntryService::class)->approve($termOneAssessment, $assessmentReviewer->id);
+    app(DoubleEntryService::class)->post($termOneAssessment->fresh(), $assessmentReviewer->id);
+
+    $checker = User::factory()->create(['school_id' => $school->id]);
+    $cash = FinancialAccount::where('school_id', $school->id)->where('type', 'cash')->firstOrFail();
+    $payment = FeePayment::create(['school_id' => $school->id, 'financial_account_id' => $cash->id, 'student_id' => $student->id, 'term_id' => $termOne->id, 'amount' => '3000.00', 'method' => 'cash', 'recorded_by' => $maker->id, 'paid_at' => now()]);
+    $ledger = FinanceLedgerEntry::where('source_type', FeePayment::class)->where('source_id', $payment->id)->firstOrFail();
+    app(FinanceLedgerService::class)->approve($ledger, $checker->id);
+
+    expect(FeePaymentAllocation::where('fee_payment_id', $payment->id)->orderBy('term_id')->pluck('amount')->map(fn ($amount) => (float) $amount)->all())->toBe([1000.0])
+        ->and($student->fresh()->totalPaid($termOne))->toBe(1000.0);
+
+    foreach ([$termTwo, $termThree] as $futureTerm) {
+        app(StudentReceivablesService::class)->generateAssessments($school, $futureTerm, $maker->id);
+        $futureAssessment = AccountingJournal::where('journal_type', 'fee_assessment')->where('term_id', $futureTerm->id)->firstOrFail();
+        $futureReviewer = User::factory()->create(['school_id' => $school->id]);
+        app(DoubleEntryService::class)->approve($futureAssessment, $futureReviewer->id);
+        app(DoubleEntryService::class)->post($futureAssessment->fresh(), $futureReviewer->id);
+        expect((float) FeePaymentAllocation::where('fee_payment_id', $payment->id)->where('term_id', $futureTerm->id)->value('amount'))->toBe(1000.0)
+            ->and($student->fresh()->totalPaid($futureTerm))->toBe(1000.0);
+    }
+
+    app(FinanceLedgerService::class)->reverse($ledger->fresh(), 'Reverse annual advance test receipt', $checker->id);
+    expect($student->fresh()->totalPaid($termOne))->toBe(0.0)
+        ->and($student->fresh()->totalPaid($termTwo))->toBe(0.0)
+        ->and($student->fresh()->totalPaid($termThree))->toBe(0.0);
 });
 
 it('rejects postings to locked accounting periods', function () {

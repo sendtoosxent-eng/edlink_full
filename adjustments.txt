@@ -1,0 +1,60 @@
+## How fee adjustments work
+
+A fee adjustment reduces a learner’s mapped fee for a specific term. The system records the request, requires a separate authorized person to review it, and updates the learner’s balance only after approval.
+
+### 1. Submit a request
+
+From Finance → Fee Payments, select a learner and submit an adjustment request. The request includes:
+
+- Type: negotiated reduction, waiver, scholarship, staff child, or correction
+- Calculation: fixed deduction, percentage, or final agreed fee
+- Value: the amount, percentage, or agreed final fee, depending on the calculation
+- Reason: a required explanation
+
+The learner must have a mapped fee for the current editable term. A request can’t reduce the fee below zero. A full fee waiver isn’t entered as an ordinary reduction; the form directs staff to use the waiver option.
+
+The request is saved as Pending. At this point, it does not change the learner’s balance or the school’s expected fee totals.
+
+### 2. Review the request
+
+Pending requests appear in Account Reconciliation → Fee Adjustments Awaiting Review. A user with fee adjustment approval permission can approve or reject them and add an optional review note.
+
+The person who submitted a request cannot approve or reject that same request. Requests are limited to the reviewer’s own school, and review is available only while the relevant term is open.
+
+Before approval, the system checks that the reduction is positive and that approved reductions will not exceed the learner’s original mapped fee. A final agreed fee can’t be combined with another approved reduction.
+
+### 3. What approval does
+
+When an authorized reviewer approves a request, the system:
+
+1. Marks it Approved and records the reviewer and review time.
+2. Posts an accounting journal immediately.
+3. Reduces the learner’s receivable by the approved amount.
+4. Records the other side of the journal against the appropriate fee discount or scholarship account, based on the adjustment type.
+5. Writes an audit record of the decision.
+
+The learner’s adjusted fee is calculated as:
+
+Mapped term fee − approved adjustments
+
+Arrears are then added to the amount due for the term. Payments are tracked separately, so the balance also reflects posted payments. Pending requests and rejected requests don’t reduce the balance.
+
+### 4. Where to see requests and posted adjustments
+
+- Pending requests: Account Reconciliation, in Fee Adjustments Awaiting Review
+- Approved and posted adjustments: Account Reconciliation, in Posted Fee Adjustments
+- Request history and decisions: the Fee Adjustments screen also shows recent decisions
+
+The regular “Ledger Transactions” table is a separate finance ledger. Fee adjustments are accounting journals, so they’re shown in the dedicated fee adjustment sections.
+
+### 5. Cancellation
+
+An approved adjustment can be cancelled through the learner’s fee adjustment controls while the term remains editable. Cancellation marks the adjustment Cancelled, posts a journal reversal, and restores the learner’s receivable. The original journal is retained for accounting history.
+
+### 6. Calculation examples
+
+For a mapped fee of UGX 800,000:
+
+- A fixed reduction of UGX 200,000 gives an adjustment of UGX 200,000 and an adjusted fee of UGX 600,000.
+- A 25% reduction gives an adjustment of UGX 200,000 and an adjusted fee of UGX 600,000.
+- A final agreed fee of UGX 500,000 records a reduction of UGX 300,000 and leaves an adjusted fee of UGX 500,000.

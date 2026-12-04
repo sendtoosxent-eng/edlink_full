@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\DB;
 
 class FeePayment extends Model
@@ -55,6 +56,11 @@ class FeePayment extends Model
     public function ledgerEntry(): HasOne
     {
         return $this->hasOne(FinanceLedgerEntry::class, 'source_id')->where('source_type', self::class);
+    }
+
+    public function allocations(): HasMany
+    {
+        return $this->hasMany(FeePaymentAllocation::class);
     }
 
     public function scopePosted(Builder $query): Builder

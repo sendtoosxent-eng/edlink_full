@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\AuditLog;
+use App\Models\AccountingJournal;
 use App\Models\FinanceLedgerEntry;
 use App\Models\FinanceReconciliation;
 use App\Models\FinancialAccount;
@@ -11,9 +12,11 @@ use App\Models\PrivacyRequest;
 use App\Models\SchoolSetting;
 use App\Models\Student;
 use App\Models\StudentFeeAdjustment;
+use App\Models\Term;
+use App\Models\School;
+use App\Services\StudentReceivablesService;
 use App\Models\SystemBackup;
 use App\Services\FinanceLedgerService;
-use App\Services\StudentReceivablesService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -43,16 +46,16 @@ class SchoolOperationsController extends Controller
     {
         $this->authorizeReconciliationAccess();
         $schoolId = auth()->user()->school_id;
-        $feeAdjustmentQuery = StudentFeeAdjustment::with(['student.schoolClass', 'term', 'requester', 'reviewer'])
-            ->where('school_id', $schoolId);
-        $feeAdjustments = (clone $feeAdjustmentQuery)->where('status', 'pending')->latest()->get()
-            ->concat((clone $feeAdjustmentQuery)->where('status', '!=', 'pending')->latest()->limit(30)->get())
-            ->sortByDesc('created_at')
-            ->values();
-
         return view('operations.finance', [
             'entries' => FinanceLedgerEntry::where('school_id', $schoolId)->latest()->paginate(30),
-            'feeAdjustments' => $feeAdjustments,
+            'postedFeeAdjustments' => AccountingJournal::with(['lines.account'])
+                ->where('school_id', $schoolId)->where('journal_type', 'fee_adjustment')
+                ->where('status', 'posted')->latest('posted_at')->limit(50)->get(),
+            'currency' => (string) SchoolSetting::getValue($schoolId, 'currency', 'UGX'),
+            'pendingFeeAdjustments' => StudentFeeAdjustment::with(['student.schoolClass', 'requester'])
+                ->where('school_id', $schoolId)->where('status', 'pending')
+                ->whereHas('term', fn ($query) => $query->where('is_current', true))
+                ->latest()->get(),
             'reconciliations' => FinanceReconciliation::with('account')->where('school_id', $schoolId)->latest('period_ending')->limit(12)->get(),
             'accounts' => FinancialAccount::where('school_id', $schoolId)->where('is_active', true)->orderBy('name')->get(),
             'transfers' => FinancialAccountTransfer::with(['fromAccount', 'toAccount'])->where('school_id', $schoolId)->latest()->limit(20)->get(),
@@ -80,71 +83,6 @@ class SchoolOperationsController extends Controller
         return back()->with('status', 'Transaction rejected; it did not enter the cash pool.');
     }
 
-    public function reviewFeeAdjustment(Request $request, StudentFeeAdjustment $adjustment)
-    {
-        $this->authorizeReconciliationAccess();
-        $user = auth()->user();
-        abort_unless($adjustment->school_id === $user->school_id, 404);
-
-        $data = $request->validate([
-            'decision' => ['required', Rule::in(['approved', 'rejected'])],
-            'review_notes' => ['nullable', 'string', 'max:1000'],
-        ]);
-        $term = $user->school->currentTerm();
-        if (! $term?->isEditable() || $adjustment->term_id !== $term->id) {
-            return back()->withErrors(['adjustment' => 'Only fee adjustments in the current editable term can be confirmed.']);
-        }
-
-        $reviewed = DB::transaction(function () use ($adjustment, $data, $term, $user): bool {
-            $student = Student::where('school_id', $user->school_id)
-                ->lockForUpdate()
-                ->findOrFail($adjustment->student_id);
-            $lockedAdjustment = StudentFeeAdjustment::where('school_id', $user->school_id)
-                ->where('term_id', $term->id)
-                ->lockForUpdate()
-                ->findOrFail($adjustment->id);
-
-            if ($lockedAdjustment->status !== 'pending') {
-                return false;
-            }
-
-            if ($data['decision'] === 'approved') {
-                $baseFee = (float) ($student->mappedFeeAmount($term) ?? 0);
-                $approved = (float) $student->feeAdjustments()
-                    ->where('term_id', $term->id)
-                    ->where('status', 'approved')
-                    ->sum('amount');
-                if ($baseFee <= 0 || (float) $lockedAdjustment->amount <= 0 || $approved + (float) $lockedAdjustment->amount > $baseFee) {
-                    return false;
-                }
-            }
-
-            $lockedAdjustment->update([
-                'status' => $data['decision'],
-                'reviewed_by' => $user->id,
-                'review_notes' => $data['review_notes'] ?? null,
-                'reviewed_at' => now(),
-            ]);
-            if ($data['decision'] === 'approved') {
-                app(StudentReceivablesService::class)->postAdjustment($lockedAdjustment->fresh(), $user->id);
-            }
-            AuditLog::record($user->school_id, 'finance.fee_adjustment.'.$data['decision'], $lockedAdjustment, [
-                'student_id' => $lockedAdjustment->student_id,
-                'term_id' => $lockedAdjustment->term_id,
-                'amount' => (float) $lockedAdjustment->amount,
-                'confirmed_from' => 'account_reconciliation',
-            ]);
-
-            return true;
-        });
-
-        if (! $reviewed) {
-            return back()->withErrors(['adjustment' => 'This fee adjustment is no longer pending or would exceed the learner’s original term fee.']);
-        }
-
-        return back()->with('status', 'Fee adjustment '.($data['decision'] === 'approved' ? 'confirmed and posted' : 'rejected').' successfully.');
-    }
-
     public function reverse(Request $request, FinanceLedgerEntry $entry, FinanceLedgerService $ledger)
     {
         $this->authorizeLedgerAccess();
@@ -170,6 +108,48 @@ class SchoolOperationsController extends Controller
         AuditLog::record($item->school_id, 'finance.reconciliation.closed', $item, ['difference' => $item->difference]);
 
         return back()->with('status', 'Reconciliation saved.');
+    }
+
+    public function reviewFeeAdjustment(Request $request, StudentFeeAdjustment $adjustment, StudentReceivablesService $receivables)
+    {
+        abort_unless(auth()->user()?->hasPermission('finance.adjustments.approve'), 403);
+        abort_unless($adjustment->school_id === auth()->user()->school_id, 404);
+        $data = $request->validate([
+            'decision' => ['required', 'in:approved,rejected'],
+            'review_notes' => ['nullable', 'string', 'max:2000'],
+        ]);
+        $user = auth()->user();
+
+        DB::transaction(function () use ($adjustment, $data, $user, $receivables): void {
+            $current = StudentFeeAdjustment::where('school_id', $user->school_id)->lockForUpdate()->findOrFail($adjustment->id);
+            abort_if($current->requested_by === $user->id, 403, 'A different authorized user must review this fee adjustment.');
+            abort_unless($current->status === 'pending', 422, 'This fee adjustment has already been reviewed.');
+            $term = Term::where('school_id', $user->school_id)->where('is_current', true)->where('is_open', true)->find($current->term_id);
+            abort_unless($term, 422, 'Fee adjustments can only be reviewed in the current open term.');
+
+            if ($data['decision'] === 'approved') {
+                $student = Student::where('school_id', $user->school_id)->lockForUpdate()->findOrFail($current->student_id);
+                $baseFee = (float) ($student->mappedFeeAmount($term) ?? 0);
+                $approvedTotal = (float) StudentFeeAdjustment::where('school_id', $user->school_id)
+                    ->where('student_id', $student->id)->where('term_id', $term->id)->where('status', 'approved')->sum('amount');
+                abort_if($baseFee <= 0 || (float) $current->amount <= 0 || $approvedTotal + (float) $current->amount > $baseFee, 422, 'This adjustment would exceed the learner’s original term fee.');
+                abort_if($current->calculation_type === 'final_fee' && $approvedTotal > 0, 422, 'A final agreed fee cannot be combined with another approved adjustment.');
+            }
+
+            $current->update([
+                'status' => $data['decision'], 'reviewed_by' => $user->id,
+                'review_notes' => $data['review_notes'] ?? null, 'reviewed_at' => now(),
+            ]);
+            if ($data['decision'] === 'approved') {
+                $receivables->postAdjustment($current->fresh(), $user->id);
+            }
+            AuditLog::record($user->school_id, 'finance.fee_adjustment.'.$data['decision'], $current, [
+                'student_id' => $current->student_id, 'term_id' => $current->term_id,
+                'amount' => (float) $current->amount, 'confirmed_from' => 'account_reconciliation',
+            ]);
+        });
+
+        return back()->with('status', 'Fee adjustment '.$data['decision'].' successfully.');
     }
 
     public function storeAccount(Request $request)

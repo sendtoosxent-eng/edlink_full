@@ -7,6 +7,7 @@ use App\Models\AccountingJournalLine;
 use App\Models\AccountMapping;
 use App\Models\Expense;
 use App\Models\FeePayment;
+use App\Models\FeePaymentAllocation;
 use App\Models\FinanceLedgerEntry;
 use App\Models\FinancialAccount;
 use App\Models\FinancialAccountTransfer;
@@ -14,6 +15,7 @@ use App\Models\LedgerAccount;
 use App\Models\PayrollRun;
 use App\Models\School;
 use App\Models\SchoolSetting;
+use App\Models\Term;
 use App\Support\AccountingMoney;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
@@ -47,23 +49,65 @@ class AccountingPostingService
     {
         $cash = $this->financialAccount($payment->school_id, $payment->financial_account_id);
         $receivable = $this->mapping($payment->school_id, 'student_receivable', 'asset');
-
         $paymentMinor = AccountingMoney::minor((string) $payment->amount);
-        $outstandingMinor = max(0, $this->receivableBalanceMinor($payment->school_id, $payment->student_id, $payment->term_id, $receivable->id));
-        $appliedMinor = min($paymentMinor, $outstandingMinor);
-        $advanceMinor = $paymentMinor - $appliedMinor;
+        $remainingMinor = $paymentMinor;
+        $allocations = [];
+        $currentTerm = Term::where('school_id', $payment->school_id)->find($payment->term_id);
+        $currentOutstanding = max(0, $this->receivableBalanceMinor($payment->school_id, $payment->student_id, $payment->term_id, $receivable->id));
+        $currentApplied = min($remainingMinor, $currentOutstanding);
+        if ($currentApplied > 0 && $currentTerm) {
+            $allocations[] = ['term' => $currentTerm, 'minor' => $currentApplied];
+            $remainingMinor -= $currentApplied;
+        }
+        $terms = Term::where('school_id', $payment->school_id)
+            ->where(function ($query) use ($payment) {
+                $base = Term::where('school_id', $payment->school_id)->find($payment->term_id);
+                if ($base) {
+                    $query->where('year', '>', $base->year)
+                        ->orWhere(fn ($sameYear) => $sameYear->where('year', $base->year)->where('term_number', '>', $base->term_number));
+                } else {
+                    $query->whereKey($payment->term_id);
+                }
+            })->orderBy('year')->orderBy('term_number')->orderBy('id')->get();
+
+        foreach ($terms as $term) {
+            if ($remainingMinor <= 0) break;
+            $outstandingMinor = max(0, $this->receivableBalanceMinor($payment->school_id, $payment->student_id, $term->id, $receivable->id));
+            $applyMinor = min($remainingMinor, $outstandingMinor);
+            if ($applyMinor > 0) {
+                $allocations[] = ['term' => $term, 'minor' => $applyMinor];
+                $remainingMinor -= $applyMinor;
+            }
+        }
+
         $lines = [
             $this->line($cash->ledger_account_id, $payment->amount, 0, $payment->term_id, $payment->student_id, 'Receipt into '.$cash->name),
         ];
-        if ($appliedMinor > 0) {
-            $lines[] = $this->line($receivable->id, 0, AccountingMoney::decimal($appliedMinor), $payment->term_id, $payment->student_id, 'Student fee receivable settled');
-        }
-        if ($advanceMinor > 0) {
+        $advance = null;
+        if ($remainingMinor > 0) {
             $advance = $this->mapping($payment->school_id, 'fees_received_in_advance', 'liability');
-            $lines[] = $this->line($advance->id, 0, AccountingMoney::decimal($advanceMinor), $payment->term_id, $payment->student_id, 'Unapplied fee received in advance');
+        }
+        foreach ($allocations as $allocation) {
+            $lines[] = $this->line($receivable->id, 0, AccountingMoney::decimal($allocation['minor']), $allocation['term']->id, $payment->student_id, 'Student fee receivable settled - '.$allocation['term']->name.' '.$allocation['term']->year);
+            if ($allocation['term']->id !== $payment->term_id && $advance) {
+                $lines[] = $this->line($advance->id, AccountingMoney::decimal($allocation['minor']), 0, $payment->term_id, $payment->student_id, 'Apply advance receipt to '.$allocation['term']->name.' '.$allocation['term']->year);
+            }
+        }
+        if ($remainingMinor > 0) {
+            $lines[] = $this->line($advance->id, 0, AccountingMoney::decimal($remainingMinor), $payment->term_id, $payment->student_id, 'Unapplied fee received in advance');
         }
 
-        return $this->postSource($payment, 'fee_receipt', $payment->paid_at?->toDateString() ?? now()->toDateString(), 'Fee payment for student #'.$payment->student_id, $lines, $payment->recorded_by, $approverId);
+        $journal = $this->postSource($payment, 'fee_receipt', $payment->paid_at?->toDateString() ?? now()->toDateString(), 'Fee payment for student #'.$payment->student_id, $lines, $payment->recorded_by, $approverId);
+        foreach ($allocations as $allocation) {
+            FeePaymentAllocation::firstOrCreate([
+                'fee_payment_id' => $payment->id, 'term_id' => $allocation['term']->id,
+            ], [
+                'school_id' => $payment->school_id, 'student_id' => $payment->student_id,
+                'amount' => AccountingMoney::decimal($allocation['minor']),
+            ]);
+        }
+
+        return $journal;
     }
 
     public function postExpense(Expense $expense, int $approverId): AccountingJournal

@@ -20,7 +20,7 @@
 
             <div class="flex flex-col items-start gap-3 sm:items-end">
             @if($canApproveAdjustments)
-                <a href="{{ auth()->user()->hasPermission('accounting.reconciliations.manage') ? route('accounting.reconciliations').'#ledger-transactions' : route('fee-adjustments.index') }}" class="inline-flex items-center gap-2 rounded-xl bg-amber-300 px-4 py-2.5 text-xs font-black text-slate-900 shadow-sm hover:bg-amber-400">
+                <a href="{{ route('fee-adjustments.index') }}" wire:navigate class="inline-flex items-center gap-2 rounded-xl bg-amber-300 px-4 py-2.5 text-xs font-black text-slate-900 shadow-sm hover:bg-amber-400">
                     Review Fee Adjustments
                     @if($pendingAdjustments->isNotEmpty())<span class="rounded-full bg-amber-300 px-2 py-0.5 text-[10px] text-slate-950">{{ $pendingAdjustments->count() }}</span>@endif
                 </a>
@@ -225,6 +225,7 @@
                 <!-- PAYMENT INPUT FORM -->
                 @if($canRecordPayments)
                 <form wire:submit="recordPayment" class="mt-6 space-y-4 border-t border-slate-100 pt-5">
+                    <div class="rounded-xl border border-blue-200 bg-blue-50/70 px-3.5 py-3 text-[11px] leading-relaxed text-blue-800"><span class="font-extrabold">Advance payments:</span> after this term’s outstanding fees are covered, any excess is allocated to assessed future-term fees in order. Unassessed future fees remain as advance credit until their term is assessed.</div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1.5">Amount (UGX)</label>
                         <input wire:model="amount" type="number" min="1" placeholder="Enter amount paid" class="w-full text-xs px-3.5 py-2.5 bg-slate-50/50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 font-bold text-slate-900 transition placeholder:font-normal">

@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\AccountingJournal;
+use App\Models\AccountingJournalLine;
 use App\Models\AccountMapping;
 use App\Models\LedgerAccount;
 use App\Models\School;
@@ -10,6 +11,8 @@ use App\Models\SchoolSetting;
 use App\Models\StudentEnrolment;
 use App\Models\StudentFeeAdjustment;
 use App\Models\StudentFeeAssessment;
+use App\Models\FeePayment;
+use App\Models\FeePaymentAllocation;
 use App\Models\Term;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -67,6 +70,57 @@ class StudentReceivablesService
             ['ledger_account_id' => $debit->id, 'term_id' => $adjustment->term_id, 'student_id' => $adjustment->student_id, 'description' => $adjustment->reason, 'debit' => $adjustment->amount, 'credit' => 0],
             ['ledger_account_id' => $receivable->id, 'term_id' => $adjustment->term_id, 'student_id' => $adjustment->student_id, 'description' => 'Reduce student receivable', 'debit' => 0, 'credit' => $adjustment->amount],
         ], $adjustment->requested_by, $reviewerId, true);
+    }
+
+    public function applyAdvanceToAssessment(StudentFeeAssessment $assessment, int $userId): void
+    {
+        $advance = $this->mapping($assessment->school_id, 'fees_received_in_advance');
+        $receivable = $this->mapping($assessment->school_id, 'student_receivable');
+        $payments = FeePayment::posted()->where('school_id', $assessment->school_id)
+            ->where('student_id', $assessment->student_id)->where('term_id', '<>', $assessment->term_id)
+            ->orderBy('paid_at')->orderBy('id')->get();
+        $remainingMinor = max(0, $this->receivableBalanceMinor($assessment->school_id, $assessment->student_id, $assessment->term_id, $receivable->id));
+
+        foreach ($payments as $payment) {
+            if ($remainingMinor <= 0) break;
+            $receipt = AccountingJournal::where('school_id', $payment->school_id)->where('source_type', FeePayment::class)
+                ->where('source_id', $payment->id)->where('journal_type', 'fee_receipt')->where('status', 'posted')->first();
+            if (! $receipt) continue;
+            $advanceMinor = (int) round((float) AccountingJournalLine::where('accounting_journal_id', $receipt->id)
+                ->where('ledger_account_id', $advance->id)->where('credit', '>', 0)->sum('credit') * 100);
+            $alreadyAllocatedMinor = (int) round((float) FeePaymentAllocation::where('fee_payment_id', $payment->id)
+                ->where('term_id', '<>', $payment->term_id)->sum('amount') * 100);
+            $applyMinor = min($remainingMinor, max(0, $advanceMinor - $alreadyAllocatedMinor));
+            if ($applyMinor <= 0) continue;
+
+            $this->journals->createAndPost([
+                'school_id' => $assessment->school_id, 'term_id' => $assessment->term_id,
+                'journal_date' => now()->toDateString(), 'reference' => 'ADV-'.$payment->id.'-'.$assessment->term_id,
+                'description' => 'Apply advance fee payment to '.$assessment->description,
+                'journal_type' => 'fee_advance_application', 'currency' => $this->currency($assessment->school_id),
+                'idempotency_key' => 'fee_advance_application:'.$payment->id.':'.$assessment->term_id,
+            ], [
+                ['ledger_account_id' => $advance->id, 'term_id' => $payment->term_id, 'student_id' => $assessment->student_id, 'description' => 'Apply advance receipt', 'debit' => $this->money($applyMinor), 'credit' => 0],
+                ['ledger_account_id' => $receivable->id, 'term_id' => $assessment->term_id, 'student_id' => $assessment->student_id, 'description' => 'Settle assessed future fee', 'debit' => 0, 'credit' => $this->money($applyMinor)],
+            ], $payment->recorded_by ?: $userId, $userId, true);
+            FeePaymentAllocation::create(['school_id' => $assessment->school_id, 'fee_payment_id' => $payment->id, 'student_id' => $assessment->student_id, 'term_id' => $assessment->term_id, 'amount' => $this->money($applyMinor)]);
+            $remainingMinor -= $applyMinor;
+        }
+    }
+
+    private function receivableBalanceMinor(int $schoolId, int $studentId, int $termId, int $accountId): int
+    {
+        $row = \App\Models\AccountingJournalLine::query()->join('accounting_journals as journals', 'journals.id', '=', 'accounting_journal_lines.accounting_journal_id')
+            ->where('accounting_journal_lines.school_id', $schoolId)->where('journals.status', 'posted')
+            ->where('accounting_journal_lines.ledger_account_id', $accountId)->where('accounting_journal_lines.student_id', $studentId)
+            ->where('accounting_journal_lines.term_id', $termId)
+            ->selectRaw('COALESCE(SUM(accounting_journal_lines.debit-accounting_journal_lines.credit),0) balance')->first();
+        return (int) round((float) $row->balance * 100);
+    }
+
+    private function money(int $minor): string
+    {
+        return number_format($minor / 100, 2, '.', '');
     }
 
     private function mapping(int $schoolId, string $type): LedgerAccount

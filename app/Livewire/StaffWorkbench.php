@@ -40,7 +40,7 @@ class StaffWorkbench extends Component
             }],
             'finance' => ['Finance', match (true) {
                 $user->hasPermission('finance.payments') => 'fee-payments.index',
-                $user->hasPermission('finance.adjustments') => 'fee-adjustments.index',
+                $user->hasPermission('finance.adjustments.approve') => 'fee-adjustments.index',
                 $user->hasPermission('finance.expenses') => 'expenses.index',
                 $user->hasPermission('finance.ledger') => 'terms.index',
                 default => null,

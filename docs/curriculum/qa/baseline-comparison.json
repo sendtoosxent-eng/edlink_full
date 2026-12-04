@@ -1,0 +1,21 @@
+{
+  "baseline_commit": "9fb0745",
+  "temporary_checkout": "/tmp/edlink-qa-baseline",
+  "general_cases": {
+    "tests": 6,
+    "assertions": 24,
+    "failed": 6
+  },
+  "mobile_cases": {
+    "tests": 2,
+    "assertions": 12,
+    "failed": 2
+  },
+  "conclusion": "All eight focused application failures reproduce on committed code in this environment; unresolved existing defects.",
+  "complete_focused_baseline_suite": {
+    "tests": 81,
+    "assertions": 819,
+    "failed": 8,
+    "passed": 73
+  }
+}

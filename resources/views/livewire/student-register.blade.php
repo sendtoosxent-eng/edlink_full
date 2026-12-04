@@ -238,7 +238,7 @@
             {{-- STEP 4: Social data --}}
             @if($step === 4)
                 <div class="border-b border-gray-100 pb-4 mb-5">
-                    <h2 class="text-lg font-bold text-darken">Social / Medical data</h2>
+                    <h2 class="text-lg font-bold text-darken">Social And Medical data</h2>
                     <p class="text-xs text-gray-400 mt-0.5">Final metrics profiles mapping parameters.</p>
                 </div>
 

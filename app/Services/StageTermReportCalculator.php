@@ -12,11 +12,13 @@ class StageTermReportCalculator
 {
     public static function student(Student $student, Term $term): array
     {
+        if (\App\Services\Curriculum\Summary::applies($student, $term)) return \App\Services\Curriculum\Summary::student($student, $term);
         $enrolment = StudentEnrolment::with('schoolClass')->where(['school_id' => $student->school_id, 'student_id' => $student->id, 'term_id' => $term->id])->first();
         $class = $enrolment?->schoolClass ?? $student->schoolClass;
         $stage = $class?->education_stage ?? 'kindergarten';
         $settings = StageReportSettings::get($student->school_id, $stage);
-        $scales = GradingScale::where('school_id', $student->school_id)->where('education_stage', $stage)->orderByDesc('minimum_percentage')->get();
+        $historicalExam = \App\Models\Exam::where('school_id', $student->school_id)->where('term_id', $term->id)->where('school_class_id', $class?->id)->latest('id')->first();
+        $scales = $historicalExam ? \App\Services\Curriculum\LegacyBridge::examBands($historicalExam) : GradingScale::where('school_id', $student->school_id)->where('education_stage', $stage)->orderByDesc('minimum_percentage')->get();
         $marks = StageAssessmentCalculator::marks($student, $term, $settings)->map(function (array $mark) use ($scales): array {
             $scale = $mark['incomplete'] ? null : $scales->first(fn ($item) => $mark['percentage'] >= $item->minimum_percentage && $mark['percentage'] <= $item->maximum_percentage);
 

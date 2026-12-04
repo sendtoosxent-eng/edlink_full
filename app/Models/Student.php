@@ -209,9 +209,8 @@ class Student extends Model
             return 0;
         }
 
-        return (float) ($this->relationLoaded('feeAdjustments')
-            ? $this->feeAdjustments->where('term_id', $term->id)->where('status', 'approved')->sum('amount')
-            : $this->feeAdjustments()->where('term_id', $term->id)->where('status', 'approved')->sum('amount'));
+        // SQL aggregation keeps decimal values numeric on every database driver.
+        return (float) $this->feeAdjustments()->where('term_id', $term->id)->where('status', 'approved')->sum('amount');
     }
 
     public function adjustedFeeAmount(?Term $term = null): float
@@ -229,9 +228,14 @@ class Student extends Model
             return 0;
         }
 
-        return (float) ($this->relationLoaded('postedFeePayments')
-            ? $this->postedFeePayments->where('term_id', $term->id)->sum('amount')
-            : $this->postedFeePayments()->where('term_id', $term->id)->sum('amount'));
+        $direct = (float) $this->postedFeePayments()->where('term_id', $term->id)
+            ->whereDoesntHave('allocations')->sum('amount');
+        $allocated = (float) FeePaymentAllocation::query()->where('school_id', $this->school_id)
+            ->where('student_id', $this->id)->where('term_id', $term->id)
+            ->whereHas('payment', fn ($query) => $query->whereHas('ledgerEntry', fn ($ledger) => $ledger->where('status', 'posted')))
+            ->sum('amount');
+
+        return $direct + $allocated;
     }
 
     public function balance(?Term $term = null): float

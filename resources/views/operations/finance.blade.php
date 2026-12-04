@@ -343,16 +343,42 @@
         @endif
 
         <!-- MAIN LEDGER ENTRIES LISTING -->
+        @if($pendingFeeAdjustments->isNotEmpty())
+            <section id="pending-fee-adjustments" class="overflow-hidden rounded-3xl border border-amber-200 bg-white shadow-sm">
+                <div class="flex flex-col gap-3 border-b border-amber-100 bg-amber-50/70 p-5 sm:flex-row sm:items-center sm:justify-between">
+                    <div><h2 class="text-base font-extrabold text-slate-900">Fee Adjustments Awaiting Review</h2><p class="mt-1 text-xs text-slate-600">Approve or reject requests. Approved reductions post immediately.</p></div>
+                    <span class="inline-flex w-fit items-center rounded-full border border-amber-200 bg-white px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-800">{{ $pendingFeeAdjustments->count() }} pending</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs">
+                        <thead class="border-b border-slate-100 bg-white text-[10px] font-extrabold uppercase tracking-wider text-slate-400"><tr><th class="px-5 py-3">Learner / Request</th><th class="px-5 py-3">Reason</th><th class="px-5 py-3 text-right">Reduction</th><th class="px-5 py-3">Review</th></tr></thead>
+                        <tbody class="divide-y divide-slate-100 text-slate-700">
+                            @foreach($pendingFeeAdjustments as $adjustment)
+                                <tr class="hover:bg-slate-50/70">
+                                    <td class="px-5 py-4"><p class="font-bold text-slate-900">{{ $adjustment->student?->name ?? 'Learner' }}</p><p class="mt-1 text-[10px] text-slate-500">{{ $adjustment->student?->admission_no ?? '—' }} · #{{ $adjustment->id }} · {{ str($adjustment->type)->replace('_', ' ')->title() }}</p><p class="mt-1 text-[10px] text-slate-400">Requested by {{ $adjustment->requester?->name ?? 'Former user' }}</p></td>
+                                    <td class="max-w-sm px-5 py-4 text-slate-600">{{ $adjustment->reason }}</td>
+                                    <td class="whitespace-nowrap px-5 py-4 text-right font-mono font-extrabold text-slate-900">{{ $currency }} {{ number_format((float) $adjustment->amount, 2) }}</td>
+                                    <td class="min-w-[270px] px-5 py-4">
+                                        @if($adjustment->requested_by === auth()->id())
+                                            <span class="rounded-lg bg-amber-50 px-3 py-2 text-[10px] font-bold text-amber-800">Awaiting another approver</span>
+                                        @else
+                                            <form method="POST" action="{{ route('accounting.fee-adjustments.review', $adjustment) }}" class="space-y-2">@csrf<input type="text" name="review_notes" maxlength="2000" placeholder="Review note (optional)" class="w-full rounded-lg border-slate-200 px-2.5 py-1.5 text-[11px] focus:border-amber-500 focus:ring-amber-500/10"><div class="flex gap-2"><button name="decision" value="approved" class="rounded-lg bg-emerald-600 px-3 py-1.5 text-[10px] font-extrabold text-white hover:bg-emerald-700">Approve & post</button><button name="decision" value="rejected" class="rounded-lg border border-rose-200 bg-white px-3 py-1.5 text-[10px] font-extrabold text-rose-700 hover:bg-rose-50">Reject</button></div></form>
+                                        @endif
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        @endif
         <section id="ledger-transactions" class="scroll-mt-6 overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-sm">
             <div class="border-b border-slate-100 p-5 bg-slate-50/50">
                 <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                     <div>
                         <h2 class="text-base font-extrabold text-slate-900">Ledger Transactions</h2>
-                        <p class="text-xs text-slate-500">Confirm requested fee adjustments here before they change a learner's balance.</p>
+                        <p class="text-xs text-slate-500">Review and reconcile posted general-ledger transactions.</p>
                     </div>
-                    @if($feeAdjustments->where('status', 'pending')->isNotEmpty())
-                        <span class="self-start rounded-full bg-amber-100 px-3 py-1 text-[11px] font-extrabold text-amber-800">{{ $feeAdjustments->where('status', 'pending')->count() }} fee adjustment(s) awaiting confirmation</span>
-                    @endif
                 </div>
             </div>
             <div class="overflow-x-auto">
@@ -364,47 +390,18 @@
                             <th class="px-6 py-3.5">Direction</th>
                             <th class="px-6 py-3.5">Amount (UGX)</th>
                             <th class="px-6 py-3.5">Status</th>
-                            <th class="px-6 py-3.5 text-right">Actions</th>
+                            <th class="px-6 py-3.5 text-right">Actions / Date</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100 font-medium text-slate-700">
-                        @foreach($feeAdjustments as $adjustment)
-                            <tr class="{{ $adjustment->status === 'pending' ? 'bg-amber-50/40' : '' }} hover:bg-slate-50/80 transition">
-                                <td class="px-6 py-3.5">
-                                    <div class="font-mono font-bold text-slate-900">ADJ-{{ $adjustment->id }}</div>
-                                    <div class="mt-1 text-[10px] text-slate-400">{{ $adjustment->student?->name ?? 'Former learner' }} · requested by {{ $adjustment->requester?->name ?? 'Former user' }}</div>
-                                </td>
-                                <td class="px-6 py-3.5">
-                                    <div class="font-bold text-slate-900">Fee adjustment</div>
-                                    <div class="mt-1 text-[10px] capitalize text-slate-500">{{ str_replace('_', ' ', $adjustment->type) }} · {{ $adjustment->term?->name }}</div>
-                                    <div class="mt-1 max-w-sm text-[10px] text-slate-500">{{ $adjustment->reason }}</div>
-                                </td>
-                                <td class="px-6 py-3.5">
-                                    <span class="inline-flex items-center rounded-md border border-violet-200 bg-violet-50 px-2 py-0.5 text-[10px] font-extrabold uppercase text-violet-700">Reduction</span>
-                                </td>
-                                <td class="px-6 py-3.5 font-mono font-bold text-slate-900">{{ number_format($adjustment->amount, 2) }}</td>
-                                <td class="px-6 py-3.5">
-                                    <span class="inline-flex items-center rounded-md px-2 py-0.5 text-[10px] font-bold uppercase {{ $adjustment->status === 'approved' ? 'bg-emerald-50 text-emerald-700' : ($adjustment->status === 'pending' ? 'bg-amber-50 text-amber-700' : 'bg-rose-50 text-rose-700') }}">
-                                        {{ $adjustment->status === 'pending' ? 'Awaiting confirmation' : ucfirst($adjustment->status) }}
-                                    </span>
-                                </td>
-                                <td class="px-6 py-3.5 text-right whitespace-nowrap">
-                                    @if($adjustment->status === 'pending')
-                                        <form class="inline-block mr-1" method="POST" action="{{ route('accounting.fee-adjustments.review', $adjustment) }}" onsubmit="return confirm('Confirm and post this fee adjustment?')">
-                                            @csrf
-                                            <input type="hidden" name="decision" value="approved">
-                                            <button class="rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-800 transition hover:bg-emerald-100">Confirm</button>
-                                        </form>
-                                        <form class="inline-flex items-center gap-1" method="POST" action="{{ route('accounting.fee-adjustments.review', $adjustment) }}">
-                                            @csrf
-                                            <input type="hidden" name="decision" value="rejected">
-                                            <input name="review_notes" placeholder="Rejection note" class="rounded-lg border border-slate-200 bg-slate-50 px-2 py-1 text-xs font-medium focus:border-rose-500 focus:outline-none">
-                                            <button class="rounded-lg border border-rose-200 bg-rose-50 px-2 py-1 text-[11px] font-bold text-rose-800 transition hover:bg-rose-100">Reject</button>
-                                        </form>
-                                    @else
-                                        <span class="text-[10px] text-slate-400">{{ $adjustment->reviewer?->name ? 'By '.$adjustment->reviewer->name : 'Decision recorded' }}</span>
-                                    @endif
-                                </td>
+                        @foreach($postedFeeAdjustments as $journal)
+                            <tr class="bg-violet-50/30 transition hover:bg-violet-50/60">
+                                <td class="px-6 py-3.5 font-mono font-bold text-slate-900">{{ $journal->reference }}</td>
+                                <td class="px-6 py-3.5"><span class="rounded-md bg-violet-50 px-2 py-1 text-[10px] font-extrabold uppercase text-violet-700">Fee adjustment</span></td>
+                                <td class="px-6 py-3.5"><span class="inline-flex items-center rounded-md border border-violet-200 bg-violet-50 px-2 py-0.5 text-[10px] font-extrabold uppercase text-violet-700">Reduction</span></td>
+                                <td class="px-6 py-3.5 font-mono font-bold text-slate-900">{{ $journal->currency }} {{ number_format((float) $journal->lines->where('credit', 0)->sum('debit'), 2) }}</td>
+                                <td class="px-6 py-3.5"><span class="inline-flex items-center gap-1 rounded-md bg-emerald-50 px-2 py-1 text-[10px] font-bold uppercase text-emerald-700"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Posted · {{ $journal->number }}</span></td>
+                                <td class="px-6 py-3.5 text-right text-[10px] font-semibold text-slate-400">{{ $journal->posted_at?->format('d M Y') ?? $journal->journal_date?->format('d M Y') }}</td>
                             </tr>
                         @endforeach
                         @forelse($entries as $entry)
@@ -445,13 +442,11 @@
                                 </td>
                             </tr>
                         @empty
-                            @if($feeAdjustments->isEmpty())
-                                <tr>
-                                    <td colspan="6" class="p-12 text-center text-slate-400 italic">
-                                        No ledger transactions or fee adjustment requests recorded yet.
-                                    </td>
-                                </tr>
-                            @endif
+                            <tr>
+                                <td colspan="6" class="p-12 text-center text-slate-400 italic">
+                                    No ledger transactions recorded yet.
+                                </td>
+                            </tr>
                         @endforelse
                     </tbody>
                 </table>

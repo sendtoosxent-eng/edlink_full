@@ -1,0 +1,14 @@
+[
+  {
+    "archived": "docs/curriculum/sources/SCIENCESOBSERVATIONCHECKLISTS.zip",
+    "checked_at": "2026-11-04",
+    "current_sha256": "86daff94bfbd203897c9266b505fdec4b5a32f0edf27108fdf646799984cd654",
+    "matches_archived": true
+  },
+  {
+    "archived": "docs/curriculum/sources/ncdc-report-2022.pdf",
+    "checked_at": "2026-11-04",
+    "current_sha256": "7f8eb0904e1dff32be96e906ddfdc6692032a903155442253f80b4a3be48fc91",
+    "matches_archived": true
+  }
+]

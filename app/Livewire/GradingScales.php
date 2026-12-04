@@ -21,10 +21,18 @@ class GradingScales extends Component
     public string $stage = '';
     public string $points = '';
 
+    public bool $curriculumMode = false;
+
     public function mount(): void
     {
+        $this->curriculumMode = request()->boolean('curriculum') && Auth::user()->school?->school_type === 'secondary';
         abort_unless($this->canManage(), 403);
         $this->stage = \App\Services\SchoolAcademicSetup::stagesFor(Auth::user()->school)[0];
+    }
+
+    public function updatedCurriculumMode(bool $enabled): void
+    {
+        abort_unless(! $enabled || Auth::user()->school?->school_type === 'secondary', 404);
     }
 
     public function save(): void
@@ -130,6 +138,8 @@ class GradingScales extends Component
 
     public function render()
     {
+        $showCurriculumMode = Auth::user()->school?->school_type === 'secondary';
+        if (! $showCurriculumMode) $this->curriculumMode = false;
         $scales = $this->schoolScales()->orderByDesc('minimum_percentage')->get();
         $covered = round($scales->sum(fn (GradingScale $scale) => (float) $scale->maximum_percentage - (float) $scale->minimum_percentage + 0.01), 2);
 
@@ -137,6 +147,7 @@ class GradingScales extends Component
             'scales' => $scales,
             'coverageComplete' => $scales->isNotEmpty() && $covered >= 100.01,
             'stages' => \App\Services\SchoolAcademicSetup::stagesFor(Auth::user()->school),
+            'showCurriculumMode' => $showCurriculumMode,
             'pageTitle' => 'Grading Scales',
         ]);
     }

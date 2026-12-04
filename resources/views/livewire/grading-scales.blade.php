@@ -1,4 +1,14 @@
 <div class="space-y-6">
+    @if($showCurriculumMode)
+        <div class="flex flex-wrap gap-2" aria-label="Assessment workflow">
+            <button type="button" wire:click="$set('curriculumMode', false)" class="rounded-xl border bg-white px-4 py-2 text-sm font-bold">Traditional examination grading</button>
+            <button type="button" wire:click="$set('curriculumMode', true)" class="rounded-xl border bg-indigo-50 px-4 py-2 text-sm font-bold text-indigo-900">Competency-based secondary curriculum</button>
+        </div>
+    @endif
+    @if($showCurriculumMode && $curriculumMode)
+        <livewire:secondary-curriculum initial-tab="profiles" :key="'curriculum-profiles '" />
+    @else
+    @include('partials.curriculum-entry', ['curriculumTab' => 'profiles'])
     <!-- Header Block with Dark Gradient Background & Ambient Glow -->
     <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 p-6 sm:p-8 text-white shadow-sm">
         <div class="relative z-10 flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
@@ -253,4 +263,5 @@
             </div>
         </div>
     </div>
+    @endif
 </div>

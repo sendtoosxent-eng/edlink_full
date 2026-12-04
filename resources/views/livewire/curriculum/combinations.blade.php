@@ -1,0 +1,1 @@
+<section class="rounded-2xl border bg-white p-5"><h2 class="font-bold">A-Level subject combinations</h2><p class="mt-2 text-sm text-slate-500">Complete O-Level setup and tests before enabling the separate aligned A-Level combination workflow.</p></section>

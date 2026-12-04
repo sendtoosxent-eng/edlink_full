@@ -209,6 +209,7 @@
                 <span x-show="!$store.ui.collapsed" x-cloak>Announcements</span>
             </a>
             @include('partials.messages-nav')
+            @include('partials.curriculum-nav')
         </nav>
 
         <div class="px-3 py-6 border-t border-white/10 space-y-1">

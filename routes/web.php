@@ -338,6 +338,12 @@ Route::middleware(['auth', 'verified', 'branch.context', 'active.user', 'designa
     Route::post('offline-data/sync', [OfflineWorkspaceController::class, 'sync'])->middleware('throttle:60,1')->name('offline.sync');
     Route::get('notifications', NotificationCenter::class)->name('notifications.index');
     Route::get('messages', Messages::class)->name('messages.index');
+    Route::get('secondary-curriculum', \App\Livewire\SecondaryCurriculum::class)->name('curriculum.index');
+    Route::get('secondary-curriculum/reports/{student}/{term}', [\App\Http\Controllers\CurriculumController::class, 'report'])->name('curriculum.report');
+    Route::get('secondary-curriculum/assessments/{assessment}/paper', [\App\Http\Controllers\CurriculumController::class, 'paper'])->name('curriculum.paper');
+    Route::get('secondary-curriculum/assessments/{assessment}/rubric', [\App\Http\Controllers\CurriculumController::class, 'rubric'])->name('curriculum.rubric');
+    Route::get('secondary-curriculum/assessments/{assessment}/export', [\App\Http\Controllers\CurriculumController::class, 'export'])->name('curriculum.export');
+    Route::get('secondary-curriculum/evidence/{evidence}', [\App\Http\Controllers\CurriculumController::class, 'evidence'])->name('curriculum.evidence');
     Route::get('messages/{message}/attachments/{attachment}', ChatAttachmentController::class)
         ->whereNumber('message')->whereNumber('attachment')->name('messages.attachments');
     Route::put('branch-context', [BranchContextController::class, 'update'])->name('branch-context.update');
@@ -400,7 +406,7 @@ Route::middleware(['auth', 'verified', 'branch.context', 'active.user', 'designa
                 || ($user->role === 'parent' && $payment->student->guardians()->where('email', $user->email)->exists()));
         abort_unless($payment->school_id === $user->school_id && ($isFinanceStaff || $isLinkedPortalUser), 404);
 
-        return view('finance.payment-receipt', ['payment' => $payment->load(['student.schoolClass', 'term', 'recordedBy']), 'school' => auth()->user()->school]);
+        return view('finance.payment-receipt', ['payment' => $payment->load(['student.schoolClass', 'term', 'recordedBy', 'allocations.term']), 'school' => auth()->user()->school]);
     })->name('fee-payments.receipt');
     Route::get('finance/expenses', Expenses::class)->name('expenses.index');
     Route::redirect('finance/ledger', '/accounting/reconciliation')->name('finance.ledger');
@@ -414,9 +420,9 @@ Route::middleware(['auth', 'verified', 'branch.context', 'active.user', 'designa
     Route::post('finance/transfers', [SchoolOperationsController::class, 'storeTransfer'])->name('finance.transfers.store');
     Route::post('finance/transfers/{transfer}/approve', [SchoolOperationsController::class, 'approveTransfer'])->name('finance.transfers.approve');
     Route::post('accounting/reconciliations/{reconciliation}/reopen', [SchoolOperationsController::class, 'reopenReconciliation'])->name('accounting.reconciliations.reopen');
-    Route::post('accounting/reconciliation/fee-adjustments/{adjustment}/review', [SchoolOperationsController::class, 'reviewFeeAdjustment'])->name('accounting.fee-adjustments.review');
     Route::post('finance/ledger/{entry}/reverse', [SchoolOperationsController::class, 'reverse'])->name('finance.ledger.reverse');
     Route::post('accounting/reconciliations', [SchoolOperationsController::class, 'reconcile'])->name('accounting.reconciliations.store');
+    Route::post('accounting/reconciliation/fee-adjustments/{adjustment}/review', [SchoolOperationsController::class, 'reviewFeeAdjustment'])->name('accounting.fee-adjustments.review');
     Route::get('attendance', Attendance::class)->name('attendance.index');
     Route::get('attendance/reports', AttendanceReport::class)->name('attendance.reports');
     Route::get('attendance/subject', SubjectAttendance::class)->name('attendance.subject');

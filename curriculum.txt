@@ -1,0 +1,104 @@
+SECONDARY CURRICULUM: SCHOOL OPERATOR GUIDE
+
+This guide describes how a secondary school operator and staff use the new curriculum workflow in Edlink. The workflow is available to secondary schools. The school operator needs curriculum management access; teachers need assessment access; authorized reviewers and publishers need the relevant review permissions.
+
+1. Open Secondary curriculum
+
+- Sign in to the secondary school account.
+- Open Secondary curriculum from the curriculum navigation.
+- The workflow is separate from the traditional Exam Setup and Grading Scales screens. Use it for classes and learners that the school has deliberately assigned to a curriculum version.
+
+2. Create a curriculum version
+
+- Open Curriculum & cohorts.
+- Choose the framework:
+  - Uganda O-Level competency-based curriculum for S1-S4.
+  - Uganda aligned A-Level curriculum for S5-S6.
+- Enter a version name, academic year and cohort label, such as “S1 entry 2026”.
+- Review the displayed policy sources and confirm that the selected guidance applies to this cohort.
+- For O-Level, enter the school's approved grade bands and, if needed, internal component weights. Grade bands must cover 0-100. Component weights, when supplied, must total 100%.
+- Create the version. Edlink retains versions so later policy changes do not rewrite historical results.
+
+3. Select the term and class, then assign learners
+
+- Use the selectors at the top of the workspace to choose the curriculum version, an open term and a class.
+- In Curriculum & cohorts, choose Assign class cohort.
+- Edlink links eligible learners enrolled in that class and term to the selected curriculum version. Check the binding count shown on the page.
+- Repeat for each class, term and cohort that should use this version.
+
+4. Add or load learning outcomes
+
+- Open Learning outcomes and select the subject.
+- For a reviewed Mathematics pack, choose the matching subject and term pack, then load the outcomes. Current reviewed packs cover selected Mathematics content for S3 Terms 1-3 and S4 Terms 1-2.
+- For other subjects, an authorized operator may add source-referenced outcomes individually or import a CSV containing: subject_id, senior, term_number, code, topic, outcome, competency, source_url.
+- Only import content the school is authorized to reproduce and has reviewed. The available Mathematics packs cover selected checklist outcomes; they are not a complete syllabus. Indexed source files are not automatically approved curriculum content.
+- For an aligned A-Level version, add subject constructs and their verified score bands from applicable subject guidance before designing assessments that use those constructs. Do not copy O-Level percentage bands into A-Level.
+
+5. Teachers design assessments
+
+- Open Assessment designer after the version, term, class and relevant outcomes have been set up.
+- Enter a title, subject, assessment type and instructions. Choose the learning outcomes being assessed.
+- Define a marking rubric with criteria, maximum marks and clear descriptors, using verified guidance or an approved school assessment.
+- Add scenario-based questions and connect each question to its outcomes and marking criteria. Select a source-verified paper structure only when it applies to that subject.
+- Add timetable dates and venue if the activity is scheduled.
+- Create the assessment. Edlink freezes its roster, policy and rubric for that assessment.
+
+6. Record learner work, marks and evidence
+
+- Open Marking & portfolio and select the assessment and learner.
+- Enter marks against the rubric criteria and add feedback with a next learning step.
+- Record learning-outcome achievement separately on the 0-3 scale. Leave an outcome blank when it was not assessed; do not enter zero for missing work. A zero means assessed work earned zero.
+- Record generic skills and values where relevant.
+- Attach private portfolio evidence when appropriate, select whether it is observation, conversation or product evidence, and add a reflection or reference. Draft evidence remains private; parents see published evidence only.
+- Save the rubric scores.
+
+7. Submit, moderate, approve and publish
+
+- The creator or marker submits the completed assessment for independent review.
+- A different authorized officer reviews the evidence. The reviewer may moderate marks with a reason, return the assessment for correction, or approve it.
+- An authorized publisher publishes the approved assessment. Learners and parents see published progress.
+- If work is returned, the teacher corrects it and submits it again. Edlink retains moderation revisions and reasons.
+
+8. Record observation checklists
+
+- Open Observation checklists, select a learner and choose a reviewed template that applies to the learner's subject, senior level, academic year and term.
+- For each indicator, choose Observed, Assessed but not observed, or N/A (not assessed). N/A is not the same as a negative observation.
+- Add an evidence or portfolio reference and save the checklist for independent review.
+- A different authorized officer approves the checklist. Edlink retains counts by indicator group; it does not convert these counts to percentages unless an authoritative rule is provided.
+
+9. Calculate O-Level annual school results
+
+- Annual reporting requires the final, third school term and an applicable O-Level curriculum policy.
+- In Learner reports, select the learner and term. Select the subject, the published formative assessments, and the published annual examination.
+- Choose the school-approved formative aggregation and rounding method, then enter the policy approval reference and version.
+- Calculate and retain the trace. The school report calculation uses formative /20 plus the annual examination /80 under the applicable template. This is a school reporting calculation, not a UNEB CA submission formula.
+- Published grade interval gaps or unresolved source rules require review; do not invent a cutoff or rounding rule.
+
+10. Prepare, independently publish and download learner reports
+
+- Select the learner and term in Learner reports. Review published assessment results, learning-outcome achievement, feedback, attendance, checklist counts and project evidence.
+- Where applicable, select reviewed subject calculation runs to include. Add the required class-teacher and headteacher remarks; games and clubs comments are optional.
+- Save the report for independent publication.
+- A different authorized officer reviews and publishes the report. The published report is a frozen version; later corrected reports are retained as separate versions.
+- Use Download printable report card to download the current report. Published historical versions can also be downloaded from the review list.
+- Competency-based reports do not rank learners.
+
+11. Record integrated project evidence
+
+- For an applicable S3-S4 cohort, open Integrated projects and enter the official project theme, source, cohort learners, and planning, implementation, reporting and dissemination deadlines with their evidence references.
+- Create the project, then create assessments for its applicable phases and record phase evidence separately from subject marks.
+- Confirm dates and checklist applicability with the school's current guidance. Do not treat locally entered completion as proof of UNEB submission.
+
+12. Record issued UNEB results and prior-school evidence
+
+- In UNEB records, transcribe a result from an issued UNEB record, including candidate number and document reference. A different authorized officer verifies it.
+- In Observation checklists, prior-school or prior-S3 evidence may be recorded against the learner with the signed school-record reference. Keep any UNEB/AMIS submission reference separate and supply it only when documentary evidence exists. A different officer verifies the record.
+- Edlink does not infer national-system receipt, submission or acceptance from a local mark or school record.
+
+CURRENT COVERAGE AND IMPORTANT LIMITS
+
+- The source index contains 130 official subject checklist files. Five reviewed Mathematics source files are currently loaded as verified content; 125 indexed files still await subject review.
+- The reviewed Mathematics packs and outcomes are partial coverage, not a complete syllabus. S1-S2 content, most other subjects and A-Level subject scoring tables need further review and loading.
+- The A-Level combinations page is currently informational. Use aligned A-Level construct workflows only with verified subject-specific guidance and approved school setup.
+- Confirm which reporting guidance applies to each cohort. School calculations and local readiness checks do not constitute UNEB submission or proof of UNEB receipt.
+- Teacher, learner, parent, mobile and full S1-S6 school-user acceptance is not complete. Do not treat the local implementation as UNEB-certified or fully production-ready.

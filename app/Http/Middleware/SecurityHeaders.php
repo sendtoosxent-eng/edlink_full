@@ -22,8 +22,10 @@ class SecurityHeaders
             "default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://unpkg.com; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://unpkg.com; connect-src 'self'",
         );
 
-        if ($request->user()) {
+        // Dynamic HTML includes session-bound forms; never share-cache it.
+        if ($request->user() || \Illuminate\Support\Facades\Auth::guard('platform')->check() || str_contains((string) $response->headers->get('Content-Type'), 'text/html') || $request->is('website/*', 'consent', 'visit', 'enquiry', 'public/consent', 'public/visit', 'public/enquiry')) {
             $response->headers->set('Cache-Control', 'no-store, private');
+            $response->headers->set('Pragma', 'no-cache');
         }
         if (app()->environment('production') && $request->isSecure()) {
             $response->headers->set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');

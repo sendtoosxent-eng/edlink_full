@@ -1,0 +1,792 @@
+[
+  {
+    "archive": "docs/curriculum/sources/LANGUAGESOBSERVATIONCHECKLISTS.zip",
+    "entry": "LANGUAGES OBSERVATION CHECKLISTS/S3 TERM 1 CHECKLISTS/ARABIC S3 TERM 1.pdf",
+    "sha256": "3fe503079e7524af72b5033ab44201038f09d046849ff5617cc01899c45668d8",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/LANGUAGESOBSERVATIONCHECKLISTS.zip",
+    "entry": "LANGUAGES OBSERVATION CHECKLISTS/S3 TERM 1 CHECKLISTS/CHINESE  S3 TERM 1.pdf",
+    "sha256": "472cab73ac2b0fae8021f41608cb4fad88a06103c10cd3660b1ed1df64276f9f",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/LANGUAGESOBSERVATIONCHECKLISTS.zip",
+    "entry": "LANGUAGES OBSERVATION CHECKLISTS/S3 TERM 1 CHECKLISTS/ENGLISH LANG. S3 TERM 1.pdf",
+    "sha256": "ffe7bad072a7becc6171c99d8d7ee559a09f0536a9090ee03095ee90cbb27e22",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/LANGUAGESOBSERVATIONCHECKLISTS.zip",
+    "entry": "LANGUAGES OBSERVATION CHECKLISTS/S3 TERM 1 CHECKLISTS/FRENCH GERMAN  S3 TERM 1.pdf",
+    "sha256": "a1f6d53c720bab3d86f0984c3cb9e28dd1eb90044edbda5b9d571f7c1c0fbd92",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/LANGUAGESOBSERVATIONCHECKLISTS.zip",
+    "entry": "LANGUAGES OBSERVATION CHECKLISTS/S3 TERM 1 CHECKLISTS/KISWAHILI S3 TERM 1.pdf",
+    "sha256": "a3f5509766404190052dabab7601a06cbf974af723bd820fa50dd3c2bcc418c8",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/LANGUAGESOBSERVATIONCHECKLISTS.zip",
+    "entry": "LANGUAGES OBSERVATION CHECKLISTS/S3 TERM 1 CHECKLISTS/LATIN S3 TERM 1.pdf",
+    "sha256": "bb1003b3e8fa0887c9f59b85a4bb963e3cd839708c3d9d696c993a30821350fd",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/LANGUAGESOBSERVATIONCHECKLISTS.zip",
+    "entry": "LANGUAGES OBSERVATION CHECKLISTS/S3 TERM 1 CHECKLISTS/LITERATURE S3 TERM 1.pdf",
+    "sha256": "913991f2015a64ea1cd0613abf6861895e57c25e97e9a107da52dc9a3a1d4043",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/LANGUAGESOBSERVATIONCHECKLISTS.zip",
+    "entry": "LANGUAGES OBSERVATION CHECKLISTS/S3 TERM 1 CHECKLISTS/LOCAL LANGS S3 TERM 1.pdf",
+    "sha256": "05341480872eed281a0b98126673677ef00d5f5e012414fedcae6c90229541e1",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/LANGUAGESOBSERVATIONCHECKLISTS.zip",
+    "entry": "LANGUAGES OBSERVATION CHECKLISTS/S3 TERM 1 CHECKLISTS/UGANDAN SIGN LANGUAGE S3 TERM 1.pdf",
+    "sha256": "cb866d7c666a01599c558a3a24e937d3c0935083e2dc8549b53b6a842034fc68",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/LANGUAGESOBSERVATIONCHECKLISTS.zip",
+    "entry": "LANGUAGES OBSERVATION CHECKLISTS/S3 TERM 2 CHECKLISTS/ARABIC S3 TERM 2.pdf",
+    "sha256": "39e187a922e0493c13580d2598027586342770bf2b611dff9b65c466d6915218",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/LANGUAGESOBSERVATIONCHECKLISTS.zip",
+    "entry": "LANGUAGES OBSERVATION CHECKLISTS/S3 TERM 2 CHECKLISTS/CHINESE S3 TERM 2.pdf",
+    "sha256": "4eff1cb5cb716550fa966ab15c578140fdfcba8c0dc2ed0bd07dfd496d3e911c",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/LANGUAGESOBSERVATIONCHECKLISTS.zip",
+    "entry": "LANGUAGES OBSERVATION CHECKLISTS/S3 TERM 2 CHECKLISTS/ENGLISH LANGUAGE S3 TERM 2.pdf",
+    "sha256": "680c46a0d019e4e542cbe0aebc3b62a292bf28fc35191d8175936f6a831702e8",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/LANGUAGESOBSERVATIONCHECKLISTS.zip",
+    "entry": "LANGUAGES OBSERVATION CHECKLISTS/S3 TERM 2 CHECKLISTS/FRENCH GERMAN S3 TERM 2.pdf",
+    "sha256": "09de5d89a5ca6e8c5213464dd47b9ada3cf34a8341aae062c622160cae0e8a80",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/LANGUAGESOBSERVATIONCHECKLISTS.zip",
+    "entry": "LANGUAGES OBSERVATION CHECKLISTS/S3 TERM 2 CHECKLISTS/KISWAHILI S3 TERM 2.pdf",
+    "sha256": "cca76ecd347966a183017f5910aaa18cfa1e0c53483366448cc8288354844c55",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/LANGUAGESOBSERVATIONCHECKLISTS.zip",
+    "entry": "LANGUAGES OBSERVATION CHECKLISTS/S3 TERM 2 CHECKLISTS/LATIN S3 TERM 2.pdf",
+    "sha256": "116d358b5aecc1086f106b678c2fb86c3998f3ee609b746edac28ac5ec393635",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/LANGUAGESOBSERVATIONCHECKLISTS.zip",
+    "entry": "LANGUAGES OBSERVATION CHECKLISTS/S3 TERM 2 CHECKLISTS/LITERATURE S3 TERM 2.pdf",
+    "sha256": "909ba967b28f4d9e18d9d8cebe469f0db9590c37845cf58910e300348e0e6afd",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/LANGUAGESOBSERVATIONCHECKLISTS.zip",
+    "entry": "LANGUAGES OBSERVATION CHECKLISTS/S3 TERM 2 CHECKLISTS/LOCAL LANGS S3 TERM 2.pdf",
+    "sha256": "ef009c81c5e4ea164bd8edd9560ab2cab7abec19211d93ba8a120e7a6c6654ab",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/LANGUAGESOBSERVATIONCHECKLISTS.zip",
+    "entry": "LANGUAGES OBSERVATION CHECKLISTS/S3 TERM 2 CHECKLISTS/UGANDAN SIGN LANGUAGE S3 TERM 2.pdf",
+    "sha256": "2305f0d81415f3725a20ca4f7f8dfc907bb368464a69f5f2afab11ad0a8d2b8c",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/LANGUAGESOBSERVATIONCHECKLISTS.zip",
+    "entry": "LANGUAGES OBSERVATION CHECKLISTS/S3 TERM 3 CHECKLISTS/ARABIC S3 TERM 3.pdf",
+    "sha256": "1e4fc5c1d6428bfb12166740ab87c697cca70add583bbe647da028310542f822",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/LANGUAGESOBSERVATIONCHECKLISTS.zip",
+    "entry": "LANGUAGES OBSERVATION CHECKLISTS/S3 TERM 3 CHECKLISTS/CHINESE S3 TERM 3.pdf",
+    "sha256": "359fe822693d0908ccae5b133453b0e5577edefdb843a373f1d46ab79611bb7d",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/LANGUAGESOBSERVATIONCHECKLISTS.zip",
+    "entry": "LANGUAGES OBSERVATION CHECKLISTS/S3 TERM 3 CHECKLISTS/ENGLISH LANGUAGE S 3 TERM 3.pdf",
+    "sha256": "389b6713badf3a1dc7497f8e2130ab52fdd2d23573898b5bf1b768e7d6d2b507",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/LANGUAGESOBSERVATIONCHECKLISTS.zip",
+    "entry": "LANGUAGES OBSERVATION CHECKLISTS/S3 TERM 3 CHECKLISTS/FRENCH GERMAN S3 TERM 3.pdf",
+    "sha256": "a1acb5f68ea91cc377dafc6c3b0cf1ac516a4e5add1c0338ad961144c417751e",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/LANGUAGESOBSERVATIONCHECKLISTS.zip",
+    "entry": "LANGUAGES OBSERVATION CHECKLISTS/S3 TERM 3 CHECKLISTS/KISWAHILI S3 TERM 3.pdf",
+    "sha256": "cc78b6ceaf7ac9e72e7ef773c868e2fabf04097cd0e4b3de25bdf79e3e4222e4",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/LANGUAGESOBSERVATIONCHECKLISTS.zip",
+    "entry": "LANGUAGES OBSERVATION CHECKLISTS/S3 TERM 3 CHECKLISTS/LATIN S3 TERM 3.pdf",
+    "sha256": "383e2b9963d1bd58a87416ff956baa1c7d9e8eac576fe6874497f917b548a2f5",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/LANGUAGESOBSERVATIONCHECKLISTS.zip",
+    "entry": "LANGUAGES OBSERVATION CHECKLISTS/S3 TERM 3 CHECKLISTS/LITERATURE S3 TERM 3.pdf",
+    "sha256": "044195fd65f721e0d9504f95f84d2c1205abfb4442d45347e7e9fb82690d39c0",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/LANGUAGESOBSERVATIONCHECKLISTS.zip",
+    "entry": "LANGUAGES OBSERVATION CHECKLISTS/S3 TERM 3 CHECKLISTS/LOCAL LANGS S3 TERM 3.pdf",
+    "sha256": "5d16bd547c1bd789b4a49c0589fb9ab58624e238ef00f994f3b6de4568e8f19b",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/LANGUAGESOBSERVATIONCHECKLISTS.zip",
+    "entry": "LANGUAGES OBSERVATION CHECKLISTS/S3 TERM 3 CHECKLISTS/UGANDAN SIGN LANGUAGE S3 TERM 3.pdf",
+    "sha256": "28d78c419e88e3811876fc517feb957713c16e58802c66dff42b3beb7447777c",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/LANGUAGESOBSERVATIONCHECKLISTS.zip",
+    "entry": "LANGUAGES OBSERVATION CHECKLISTS/S4 TERM 1 CHECKLISTS/ARABIC S4 TERM 1.pdf",
+    "sha256": "f1e9d9bb92c26e2658c4e2ef61ab9392bcc715c85ea62a006f75369b0c0f4a9e",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/LANGUAGESOBSERVATIONCHECKLISTS.zip",
+    "entry": "LANGUAGES OBSERVATION CHECKLISTS/S4 TERM 1 CHECKLISTS/CHINESE  S4 TERM 1.pdf",
+    "sha256": "f80d9d0d887a25aac88d1e8747f0f2263f7e76f9990fc50c74acb3d580885fc7",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/LANGUAGESOBSERVATIONCHECKLISTS.zip",
+    "entry": "LANGUAGES OBSERVATION CHECKLISTS/S4 TERM 1 CHECKLISTS/ENGLISH S4 TERM 1.pdf",
+    "sha256": "66076a31721af4d30dfd2c744070c49e22b107526596faf113ad5e5c56469e5b",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/LANGUAGESOBSERVATIONCHECKLISTS.zip",
+    "entry": "LANGUAGES OBSERVATION CHECKLISTS/S4 TERM 1 CHECKLISTS/FRENCH GERMAN  S 4 TERM 1.pdf",
+    "sha256": "d116d898c3678e406c4ff5ff4bdc69497ec56986a215ca27ce198f9fda5f0195",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/LANGUAGESOBSERVATIONCHECKLISTS.zip",
+    "entry": "LANGUAGES OBSERVATION CHECKLISTS/S4 TERM 1 CHECKLISTS/KISWAHILI S4 TERM 1.pdf",
+    "sha256": "38284f201f9fb4429cbda88bea46e754d1e1a3e6e7dd01f13a5fbea257b6f21f",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/LANGUAGESOBSERVATIONCHECKLISTS.zip",
+    "entry": "LANGUAGES OBSERVATION CHECKLISTS/S4 TERM 1 CHECKLISTS/LATIN S4 TERM 1.pdf",
+    "sha256": "365ec7aca448721c69739cfab5f21bf19ed366c390fd05028b7ee3640c95c232",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/LANGUAGESOBSERVATIONCHECKLISTS.zip",
+    "entry": "LANGUAGES OBSERVATION CHECKLISTS/S4 TERM 1 CHECKLISTS/LITERATURE S4 TERM 1.pdf",
+    "sha256": "ce0c963be72f7cd97f7942e94fc55c1a13e7fcb8bbfa3ef1ff7e541738782d5c",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/LANGUAGESOBSERVATIONCHECKLISTS.zip",
+    "entry": "LANGUAGES OBSERVATION CHECKLISTS/S4 TERM 1 CHECKLISTS/LOCAL LANGS S4 TERM 1.pdf",
+    "sha256": "8e1f39c645f75add2e674f0c4489bf8d2db778a6e264f5e544d046b504564fd3",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/LANGUAGESOBSERVATIONCHECKLISTS.zip",
+    "entry": "LANGUAGES OBSERVATION CHECKLISTS/S4 TERM 1 CHECKLISTS/UGANDAN SIGN LANGUAGE S4 TERM 1.pdf",
+    "sha256": "83d94e7b7a3bf9016aaf2ec3403ee77aa12523d33338ac0f0da97601b36eb755",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/LANGUAGESOBSERVATIONCHECKLISTS.zip",
+    "entry": "LANGUAGES OBSERVATION CHECKLISTS/S4 TERM 2 CHECKLISTS/ARABIC S4 TERM 2.pdf",
+    "sha256": "58f7be56c6cc662865b2c2c96ec09e0d58be265858b414bdb41a0ec8f399deef",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/LANGUAGESOBSERVATIONCHECKLISTS.zip",
+    "entry": "LANGUAGES OBSERVATION CHECKLISTS/S4 TERM 2 CHECKLISTS/CHINESE  S4 TERM 2.pdf",
+    "sha256": "0c82c63d32c9460c85773670ece43d9d3052ed06e71318a833b7969e8ba62b04",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/LANGUAGESOBSERVATIONCHECKLISTS.zip",
+    "entry": "LANGUAGES OBSERVATION CHECKLISTS/S4 TERM 2 CHECKLISTS/ENGLISH S.4 TERM 2.pdf",
+    "sha256": "57dd2fb766af49b077e7b581e881548fda34cd17f77aa37bb1060a6dcc14034d",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/LANGUAGESOBSERVATIONCHECKLISTS.zip",
+    "entry": "LANGUAGES OBSERVATION CHECKLISTS/S4 TERM 2 CHECKLISTS/FRENCH GERMAN  S 4 TERM 2.pdf",
+    "sha256": "428ab717a40f0d43f23ec78b5bd95ede3e6ef2a4ce31187cff1c6f080205095f",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/LANGUAGESOBSERVATIONCHECKLISTS.zip",
+    "entry": "LANGUAGES OBSERVATION CHECKLISTS/S4 TERM 2 CHECKLISTS/KISWAHILI S4 TERM 2.pdf",
+    "sha256": "339817e267f97a59c9b38ccce854eb919aad108f6b175f0ae9b6b4276d341865",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/LANGUAGESOBSERVATIONCHECKLISTS.zip",
+    "entry": "LANGUAGES OBSERVATION CHECKLISTS/S4 TERM 2 CHECKLISTS/LATIN S4 TERM 2.pdf",
+    "sha256": "a9aefd6ffe4aeed67d5781459761432a204305412fa4b0ec91e6d4fcd408f40b",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/LANGUAGESOBSERVATIONCHECKLISTS.zip",
+    "entry": "LANGUAGES OBSERVATION CHECKLISTS/S4 TERM 2 CHECKLISTS/LITERATURE S4 TERM 2.pdf",
+    "sha256": "baaa4e73a8d04141f8cf80c2f4ef6b85431eee996a31d4e56a2cce45e1c61a04",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/LANGUAGESOBSERVATIONCHECKLISTS.zip",
+    "entry": "LANGUAGES OBSERVATION CHECKLISTS/S4 TERM 2 CHECKLISTS/LOCAL LANGS S4 TERM 2.pdf",
+    "sha256": "25a7f91f5a72288a0f3e297d443599251576a41c834d861c9dad15361bcd9675",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/LANGUAGESOBSERVATIONCHECKLISTS.zip",
+    "entry": "LANGUAGES OBSERVATION CHECKLISTS/S4 TERM 2 CHECKLISTS/UGANDAN SIGN LANGUAGE S4 TERM 2.pdf",
+    "sha256": "b0c66968bfc4421e8873b8139bff9e7e8350cce0c2483b72b9ecf5514e67a2a1",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/SCIENCESOBSERVATIONCHECKLISTS.zip",
+    "entry": "SCIENCES OBSERVATION CHECKLISTS/S3 TERM 1 CHECKLISTS/S3 TERM 1 BIOLOGY.pdf",
+    "sha256": "126081e18c95a6be08adbb680b50e0bed5b86cea8ffd87496ece9c1d8ad8db03",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/SCIENCESOBSERVATIONCHECKLISTS.zip",
+    "entry": "SCIENCES OBSERVATION CHECKLISTS/S3 TERM 1 CHECKLISTS/S3 TERM 1 CHEMISTRY.pdf",
+    "sha256": "7115fa465c296a8f5a7abb83207e73987b7b89c90e691657574c63f7e143f49e",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/SCIENCESOBSERVATIONCHECKLISTS.zip",
+    "entry": "SCIENCES OBSERVATION CHECKLISTS/S3 TERM 1 CHECKLISTS/S3 TERM 1 GENERAL SCIENCE.pdf",
+    "sha256": "a1d0d9e6071c15d0d7e0a2de2d2a737e5e483781e2189ab33540d58c8947da9b",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/SCIENCESOBSERVATIONCHECKLISTS.zip",
+    "entry": "SCIENCES OBSERVATION CHECKLISTS/S3 TERM 1 CHECKLISTS/S3 TERM 1 MATHEMATICS.pdf",
+    "sha256": "fba4dd78eec49978d46521fecf7aa79928736d69a59c196170a99ca84429fa52",
+    "review_status": "visually_reviewed_all_pages",
+    "reviewed_at": "2026-11-04",
+    "loaded_as_verified_content": true
+  },
+  {
+    "archive": "docs/curriculum/sources/SCIENCESOBSERVATIONCHECKLISTS.zip",
+    "entry": "SCIENCES OBSERVATION CHECKLISTS/S3 TERM 1 CHECKLISTS/S3 TERM 1 PHYSICS.pdf",
+    "sha256": "34732a7258350f0323c3fe68245069ba0d9b942ad7f9afbde54b15fda9ec1344",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/SCIENCESOBSERVATIONCHECKLISTS.zip",
+    "entry": "SCIENCES OBSERVATION CHECKLISTS/S3 TERM 2 CHECKLISTS/S3 TERM 2 BIOLOGY.pdf",
+    "sha256": "4524aa1fefa2302fb0697872fad57974bd8a94f4bd74c64ed78859e7ba438dce",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/SCIENCESOBSERVATIONCHECKLISTS.zip",
+    "entry": "SCIENCES OBSERVATION CHECKLISTS/S3 TERM 2 CHECKLISTS/S3 TERM 2 CHEMISTRY.pdf",
+    "sha256": "4840aada28735ead921039e1555ab443a0e038d9e04f1e9b7fbe21e5b7eb9b23",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/SCIENCESOBSERVATIONCHECKLISTS.zip",
+    "entry": "SCIENCES OBSERVATION CHECKLISTS/S3 TERM 2 CHECKLISTS/S3 TERM 2 GENERAL SCIENCE.pdf",
+    "sha256": "bd65100455abf3d9e9037494b1af75faae7e6b42c8b1af43dfdc77cf7ef37284",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/SCIENCESOBSERVATIONCHECKLISTS.zip",
+    "entry": "SCIENCES OBSERVATION CHECKLISTS/S3 TERM 2 CHECKLISTS/S3 TERM 2 MATHEMATICS.pdf",
+    "sha256": "872163c49369bf7a65d8a55c086ca588821e17d2cd73f14c391869d8d95e1fe8",
+    "review_status": "visually_reviewed_all_pages",
+    "reviewed_at": "2026-11-04",
+    "loaded_as_verified_content": true
+  },
+  {
+    "archive": "docs/curriculum/sources/SCIENCESOBSERVATIONCHECKLISTS.zip",
+    "entry": "SCIENCES OBSERVATION CHECKLISTS/S3 TERM 2 CHECKLISTS/S3 TERM 2 PHYSICS.pdf",
+    "sha256": "446a51193dfc3f7bff1c83631d2a26b9afba03f4a26349415a3765315a3df6df",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/SCIENCESOBSERVATIONCHECKLISTS.zip",
+    "entry": "SCIENCES OBSERVATION CHECKLISTS/S3 TERM 3 CHECKLISTS/S3 TERM 3 BIOLOGY.pdf",
+    "sha256": "acb55035b1857dbd6af4e29a1587832a2c02b5df00bc972593ccd3a1d7ba60b9",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/SCIENCESOBSERVATIONCHECKLISTS.zip",
+    "entry": "SCIENCES OBSERVATION CHECKLISTS/S3 TERM 3 CHECKLISTS/S3 TERM 3 CHEMISTRY.pdf",
+    "sha256": "fef112f8f1b8c0c4c13a224e3672ae02aefe71dc04006eb87437512c11d12beb",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/SCIENCESOBSERVATIONCHECKLISTS.zip",
+    "entry": "SCIENCES OBSERVATION CHECKLISTS/S3 TERM 3 CHECKLISTS/S3 TERM 3 GENERAL SCIENCE.pdf",
+    "sha256": "286e5c837e58b1504696da14140cad0446dac7b4d0bfd3d20c6052dc9af9dbdd",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/SCIENCESOBSERVATIONCHECKLISTS.zip",
+    "entry": "SCIENCES OBSERVATION CHECKLISTS/S3 TERM 3 CHECKLISTS/S3 TERM 3 MATHEMATICS.pdf",
+    "sha256": "475c29ac15e2c251dbc62e13e8e39260c056c7a74f1bfc3acd72527898c01399",
+    "review_status": "visually_reviewed_all_pages",
+    "reviewed_at": "2026-11-04",
+    "loaded_as_verified_content": true
+  },
+  {
+    "archive": "docs/curriculum/sources/SCIENCESOBSERVATIONCHECKLISTS.zip",
+    "entry": "SCIENCES OBSERVATION CHECKLISTS/S3 TERM 3 CHECKLISTS/S3 TERM 3 PHYSICS.pdf",
+    "sha256": "efeddce755f447408e659b74319fc4446855ba1ed754536ddf0e12d57a8e64d9",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/SCIENCESOBSERVATIONCHECKLISTS.zip",
+    "entry": "SCIENCES OBSERVATION CHECKLISTS/S4 TERM 1 CHECKLISTS/S4 TERM 1 BIOLOGY.pdf",
+    "sha256": "2d0a65c71022620b04996fde1afdc9a9b44f6c0c739d433932bba1bba33f88ac",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/SCIENCESOBSERVATIONCHECKLISTS.zip",
+    "entry": "SCIENCES OBSERVATION CHECKLISTS/S4 TERM 1 CHECKLISTS/S4 TERM 1 CHEMISTRY.pdf",
+    "sha256": "16838ed7d570681179441f328c36a695a88a00f498001897cc0b38296415ab5b",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/SCIENCESOBSERVATIONCHECKLISTS.zip",
+    "entry": "SCIENCES OBSERVATION CHECKLISTS/S4 TERM 1 CHECKLISTS/S4 TERM 1 GENERAL SCIENCE.pdf",
+    "sha256": "0c216913c4533d5555e674ac849f7539654bfb0dcc9e1abb0c498e5c2effb3b7",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/SCIENCESOBSERVATIONCHECKLISTS.zip",
+    "entry": "SCIENCES OBSERVATION CHECKLISTS/S4 TERM 1 CHECKLISTS/S4 TERM 1 MATHEMATICS.pdf",
+    "sha256": "f4e6b707a28bb253fe8fb0725d52f4603ecbc5d884da5c6c120b6720869cf0cd",
+    "review_status": "visually_reviewed_all_pages",
+    "reviewed_at": "2026-11-04",
+    "loaded_as_verified_content": true
+  },
+  {
+    "archive": "docs/curriculum/sources/SCIENCESOBSERVATIONCHECKLISTS.zip",
+    "entry": "SCIENCES OBSERVATION CHECKLISTS/S4 TERM 1 CHECKLISTS/S4 TERM 1 PHYSICS.pdf",
+    "sha256": "e7eb4c5d8883456a7f35bb94bd53c4c7f43b0057f993602a68238d761f82f747",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/SCIENCESOBSERVATIONCHECKLISTS.zip",
+    "entry": "SCIENCES OBSERVATION CHECKLISTS/S4 TERM 2 CHECKLISTS/S4 TERM 2 BIOLOGY.pdf",
+    "sha256": "011565065dfad551c5460c5411aff5058c797ed13a0a67a5514e254865fddf0e",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/SCIENCESOBSERVATIONCHECKLISTS.zip",
+    "entry": "SCIENCES OBSERVATION CHECKLISTS/S4 TERM 2 CHECKLISTS/S4 TERM 2 CHEMISTRY.pdf",
+    "sha256": "994262eafda6f53487f442e7215193559ffad2159014b8facaa12920e90e43f9",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/SCIENCESOBSERVATIONCHECKLISTS.zip",
+    "entry": "SCIENCES OBSERVATION CHECKLISTS/S4 TERM 2 CHECKLISTS/S4 TERM 2 GENERAL SCIENCE.pdf",
+    "sha256": "2b66d138bfd3e1de2cf2fa7f56e2e022d29d8525d04a2ea20bf1e54de10b3c41",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/SCIENCESOBSERVATIONCHECKLISTS.zip",
+    "entry": "SCIENCES OBSERVATION CHECKLISTS/S4 TERM 2 CHECKLISTS/S4 TERM 2 MATHEMATICS.pdf",
+    "sha256": "9964b0bba47674db7c9f317a3dff684ea668ba76e3b7dba82e089134ff82c59f",
+    "review_status": "visually_reviewed_all_pages",
+    "reviewed_at": "2026-11-04",
+    "loaded_as_verified_content": true
+  },
+  {
+    "archive": "docs/curriculum/sources/SCIENCESOBSERVATIONCHECKLISTS.zip",
+    "entry": "SCIENCES OBSERVATION CHECKLISTS/S4 TERM 2 CHECKLISTS/S4 TERM 2 PHYSICS.pdf",
+    "sha256": "6265fc874c9f98e0d9f590ce303e51baee62dd2f14586c972d1382451d5d73cf",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/HUMANITIESOBSERVATIONCHECKLISTS.zip",
+    "entry": "HUMANITIES OBSERVATION CHECKLISTS/S.3 Term 1 Checklists/S.3 Term 1 CRE.pdf",
+    "sha256": "83ef45347f4fadebab72a99caad75553ea4bbd1ca4550aa24ff1b1a7f58cc993",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/HUMANITIESOBSERVATIONCHECKLISTS.zip",
+    "entry": "HUMANITIES OBSERVATION CHECKLISTS/S.3 Term 1 Checklists/S.3 Term 1 Geography.pdf",
+    "sha256": "cd806696fa705855a4fd3e8f96db1810609908eb8df4ffc3308422e3cebc11ee",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/HUMANITIESOBSERVATIONCHECKLISTS.zip",
+    "entry": "HUMANITIES OBSERVATION CHECKLISTS/S.3 Term 1 Checklists/S.3 Term 1 History and Political Education.pdf",
+    "sha256": "4d7bb0a0444430579fa8ee6c6bcfc3aa97425c741f19f91fb3e10d527d308b7c",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/HUMANITIESOBSERVATIONCHECKLISTS.zip",
+    "entry": "HUMANITIES OBSERVATION CHECKLISTS/S.3 Term 1 Checklists/S.3 Term 1 IRE.pdf",
+    "sha256": "b68e7110b3addb5596337287b325c53ffb84b255d5b7557ddaac4fd86292dbf0",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/HUMANITIESOBSERVATIONCHECKLISTS.zip",
+    "entry": "HUMANITIES OBSERVATION CHECKLISTS/S.3 Term 2 Checklists/S.3 Term 2 CRE.pdf",
+    "sha256": "891f4229a67a8bd05e14f2c95322d6035f656a2e3eb3c785a4ea8e906d3343c3",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/HUMANITIESOBSERVATIONCHECKLISTS.zip",
+    "entry": "HUMANITIES OBSERVATION CHECKLISTS/S.3 Term 2 Checklists/S.3 Term 2 Geography.pdf",
+    "sha256": "8cb0b95c8e918cff924edc1f0393e44649c346cabcc14d36e494ede6deae13c4",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/HUMANITIESOBSERVATIONCHECKLISTS.zip",
+    "entry": "HUMANITIES OBSERVATION CHECKLISTS/S.3 Term 2 Checklists/S.3 Term 2 Histoty and Political Education.pdf",
+    "sha256": "c294f706702483ae1fa87d7addaaef64e0bb5ea975b4f8ee891e963dc733de24",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/HUMANITIESOBSERVATIONCHECKLISTS.zip",
+    "entry": "HUMANITIES OBSERVATION CHECKLISTS/S.3 Term 2 Checklists/S.3 Term 2 IRE.pdf",
+    "sha256": "9d516fc7f3a9208154fd96237afb604248632e5e5450808e55844649c21f564f",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/HUMANITIESOBSERVATIONCHECKLISTS.zip",
+    "entry": "HUMANITIES OBSERVATION CHECKLISTS/S.3 Term 3 Checklists/S.3 Term 3 CRE.pdf",
+    "sha256": "769a5624ff79195acaae73619d2102ded30078790e0b8f82aff1cba9b35a3b64",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/HUMANITIESOBSERVATIONCHECKLISTS.zip",
+    "entry": "HUMANITIES OBSERVATION CHECKLISTS/S.3 Term 3 Checklists/S.3 Term 3 Geography.pdf",
+    "sha256": "44a6fbceec809f5f8673b2fe161a4458c1345b409ebcca92afbd56f0e126d1cc",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/HUMANITIESOBSERVATIONCHECKLISTS.zip",
+    "entry": "HUMANITIES OBSERVATION CHECKLISTS/S.3 Term 3 Checklists/S.3 Term 3 History and Political Education.pdf",
+    "sha256": "6ea86d21d99502488e7037bf6df9ca89f52e00ec3fa58239b094a410118e30df",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/HUMANITIESOBSERVATIONCHECKLISTS.zip",
+    "entry": "HUMANITIES OBSERVATION CHECKLISTS/S.3 Term 3 Checklists/S.3 Term 3 IRE.pdf",
+    "sha256": "5a53f71082d65d5b3046512fb971a86c0c36c34345410c006f187d5c9c4949ba",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/HUMANITIESOBSERVATIONCHECKLISTS.zip",
+    "entry": "HUMANITIES OBSERVATION CHECKLISTS/S.4 Term 1 Checklists/S,.pdf",
+    "sha256": "4523fc85fbd9e9aa493310fbe3d638af9aabde28768c637e7035232c21c399d9",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/HUMANITIESOBSERVATIONCHECKLISTS.zip",
+    "entry": "HUMANITIES OBSERVATION CHECKLISTS/S.4 Term 1 Checklists/S.4 Term 1 CRE.pdf",
+    "sha256": "ef0c479ddac8a8630da8938f91e76ba161cd7d84aa26b827c0719622cf4f7836",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/HUMANITIESOBSERVATIONCHECKLISTS.zip",
+    "entry": "HUMANITIES OBSERVATION CHECKLISTS/S.4 Term 1 Checklists/S.4 Term 1 History and Political Education.pdf",
+    "sha256": "94bc29cb5cb4b2c562137a8cee10a5c87411130937427d76f877d9c1be616fb9",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/HUMANITIESOBSERVATIONCHECKLISTS.zip",
+    "entry": "HUMANITIES OBSERVATION CHECKLISTS/S.4 Term 1 Checklists/S.4 Term 1 IRE.pdf",
+    "sha256": "45d8619dbc99720253a68ca804f298a0bda58f0efcf52b02370bd1b7983a8097",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/HUMANITIESOBSERVATIONCHECKLISTS.zip",
+    "entry": "HUMANITIES OBSERVATION CHECKLISTS/S.4 Term 2 Checklists/S.4 Term 2 CRE.pdf",
+    "sha256": "88ee8f72b2d204b3cc2efc45ac66473879895205de7a79baab605cd5968023dd",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/HUMANITIESOBSERVATIONCHECKLISTS.zip",
+    "entry": "HUMANITIES OBSERVATION CHECKLISTS/S.4 Term 2 Checklists/S.4 Term 2 Geography.pdf",
+    "sha256": "c49b9985716082b5fcffefa58ab67dfdaf2d59ba6b309ed0a54b1926c24bbf3d",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/HUMANITIESOBSERVATIONCHECKLISTS.zip",
+    "entry": "HUMANITIES OBSERVATION CHECKLISTS/S.4 Term 2 Checklists/S.4 Term 2 History and Political Education.pdf",
+    "sha256": "6ea01ab7f25841fa88c3008c66f03465d21381858bf29323c414a6c4849b9c1b",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/HUMANITIESOBSERVATIONCHECKLISTS.zip",
+    "entry": "HUMANITIES OBSERVATION CHECKLISTS/S.4 Term 2 Checklists/S.4 Term 2 IRE.pdf",
+    "sha256": "c1143e09afc0a361ac0e4f086f17a8b5876fc347e63b6995870702c8aeec6b40",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/EAOCh_VOCATIONALOBSERVATIONCHECKLISTS.zip",
+    "entry": "S3 Term 1 Checklists/S3 TERM 1 AGRICULTURE.pdf",
+    "sha256": "97986026808c68e4a2bdbe8b43280d9ffc3d5e47a996820cca42d032429f2567",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/EAOCh_VOCATIONALOBSERVATIONCHECKLISTS.zip",
+    "entry": "S3 Term 1 Checklists/S3 TERM 1 ART AND DESIGN.pdf",
+    "sha256": "b10367df18ad230abf707e15dc5c4f4b7a2d324e237fc74636c6e3a7d1bbffd1",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/EAOCh_VOCATIONALOBSERVATIONCHECKLISTS.zip",
+    "entry": "S3 Term 1 Checklists/S3 TERM 1 ENTREPRENUERSHIP.pdf",
+    "sha256": "821059e5d986eea9e3a06197df879aea6c15daa770ab01bcd1ff3ce38fbce344",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/EAOCh_VOCATIONALOBSERVATIONCHECKLISTS.zip",
+    "entry": "S3 Term 1 Checklists/S3 TERM 1 INFORMATION AND COMMUNICATION TECHNOLOGY.pdf",
+    "sha256": "d6d120ecde472dd4182553e0f9dc6e96fe6d6d4d2adf000c2071d75b5bbedfe1",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/EAOCh_VOCATIONALOBSERVATIONCHECKLISTS.zip",
+    "entry": "S3 Term 1 Checklists/S3 TERM 1 NFT.pdf",
+    "sha256": "b46d9dbbf6c35b024d52e56ab3aefbabc86913e71e93eb9c8718acaba8d1853f",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/EAOCh_VOCATIONALOBSERVATIONCHECKLISTS.zip",
+    "entry": "S3 Term 1 Checklists/S3 TERM 1 PERFORMING ARTS.pdf",
+    "sha256": "112d02afdd9d5d4d06d674d43a939edb1aa5d17278a6ecd6f9793c7d45c19dd8",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/EAOCh_VOCATIONALOBSERVATIONCHECKLISTS.zip",
+    "entry": "S3 Term 1 Checklists/S3 TERM 1 PHYSICAL EDUCATION.pdf",
+    "sha256": "625ad782d59522a2abe0765b96fcf952e4d1f9a21b81efca9f20ca692bbff757",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/EAOCh_VOCATIONALOBSERVATIONCHECKLISTS.zip",
+    "entry": "S3 Term 1 Checklists/S3 TERM 1 TECHNOLOGY AND DESIGN.pdf",
+    "sha256": "101c5edddde2d98827b2596984198fa8f8fa4a1294e4007f08181a4e4e8e376d",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/EAOCh_VOCATIONALOBSERVATIONCHECKLISTS.zip",
+    "entry": "S3 Term 2 Checklists/S3 TERM 2 AGRICULTURE.pdf",
+    "sha256": "928e6e8c4d4101f6baa3d4aa9ecb90cf847ec7f8c5a38e520ac20dc9c1738efe",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/EAOCh_VOCATIONALOBSERVATIONCHECKLISTS.zip",
+    "entry": "S3 Term 2 Checklists/S3 TERM 2 ART AND DESIGN.pdf",
+    "sha256": "f270759ce10c74688dd70dad187e5f6a3a5ee7023d03cc75cade2467de9336f7",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/EAOCh_VOCATIONALOBSERVATIONCHECKLISTS.zip",
+    "entry": "S3 Term 2 Checklists/S3 TERM 2 ENTREPRENUERSHIP.pdf",
+    "sha256": "3c8d6f0536900800f97babd731e153008c4302cefa69819b19ce98556f526645",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/EAOCh_VOCATIONALOBSERVATIONCHECKLISTS.zip",
+    "entry": "S3 Term 2 Checklists/S3 TERM 2 INFORMATION AND COMMUNICATION TECHNOLOGY.pdf",
+    "sha256": "1dcdecf51d725ea1779b2694b50428c26ccf89da097313a7b163d596c80994c8",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/EAOCh_VOCATIONALOBSERVATIONCHECKLISTS.zip",
+    "entry": "S3 Term 2 Checklists/S3 TERM 2 NFT.pdf",
+    "sha256": "8a9732ea1fe167a44a68bc38cd0a6643e1969d444fa03504c9bee79f0438f0a9",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/EAOCh_VOCATIONALOBSERVATIONCHECKLISTS.zip",
+    "entry": "S3 Term 2 Checklists/S3 TERM 2 PERFORMING ARTS.pdf",
+    "sha256": "b3a3d40a083553084c0e5c7a76ed0773940b77bddf33d68cacfdca5f19605321",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/EAOCh_VOCATIONALOBSERVATIONCHECKLISTS.zip",
+    "entry": "S3 Term 2 Checklists/S3 TERM 2 PHYSICAL EDUCATION.pdf",
+    "sha256": "74831ec561357efdf6dfce85986601c1df1c86309e90641619acd4b9307693fa",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/EAOCh_VOCATIONALOBSERVATIONCHECKLISTS.zip",
+    "entry": "S3 Term 2 Checklists/S3 TERM 2 TECHNOLOGY AND DESIGN.pdf",
+    "sha256": "559551be2aa2237145d8150995ba48d76443328d3d5ba482078ddc5c1680a5a0",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/EAOCh_VOCATIONALOBSERVATIONCHECKLISTS.zip",
+    "entry": "S3 Term 3 Checklists/S3 TERM 3 AGRICULTURE.pdf",
+    "sha256": "201360caa479a8f41488309705844ac69cb7a3889759a83f13a93ed5e25e3f79",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/EAOCh_VOCATIONALOBSERVATIONCHECKLISTS.zip",
+    "entry": "S3 Term 3 Checklists/S3 TERM 3 ART AND DESIGN.pdf",
+    "sha256": "9d51289ed71b764057a9a50dbb4dfc5bdb85e315f43dc07a4921c49915b15ca9",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/EAOCh_VOCATIONALOBSERVATIONCHECKLISTS.zip",
+    "entry": "S3 Term 3 Checklists/S3 TERM 3 ENTREPRENEURSHIP.pdf",
+    "sha256": "b727258f20704e0ff87ae93fcd32687e7a429ba49675876f295feaf862ce5035",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/EAOCh_VOCATIONALOBSERVATIONCHECKLISTS.zip",
+    "entry": "S3 Term 3 Checklists/S3 TERM 3 INFORMATION AND COMMUNICATION TECHNOLOGY.pdf",
+    "sha256": "df23ba8e1db70ab9c4c63bb06bf1756abb680ae14004dfcaf9b229ea57953db1",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/EAOCh_VOCATIONALOBSERVATIONCHECKLISTS.zip",
+    "entry": "S3 Term 3 Checklists/S3 TERM 3 NFT.pdf",
+    "sha256": "4f65ed81b5e4556de11c53d775d4135286889eb41f9d353ba830332dc6a995ea",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/EAOCh_VOCATIONALOBSERVATIONCHECKLISTS.zip",
+    "entry": "S3 Term 3 Checklists/S3 TERM 3 PERFORMIN ARTS.pdf",
+    "sha256": "85f67220cf64bfd71e7c97e8a8fc400b2768f49a46777ecc01fdb092d45f1637",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/EAOCh_VOCATIONALOBSERVATIONCHECKLISTS.zip",
+    "entry": "S3 Term 3 Checklists/S3 TERM 3 PHYSICAL  EDUCATION.pdf",
+    "sha256": "8c94b7451b0f31b2f339a0721ed2a6345b62d2c4db408d410f77ce26fe74853c",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/EAOCh_VOCATIONALOBSERVATIONCHECKLISTS.zip",
+    "entry": "S3 Term 3 Checklists/S3 TERM 3 TECHNOLOGY AND DESIGN.pdf",
+    "sha256": "cfaad21dea43983f223b15dabd8925e67ccdf18bb63b1546c4c05683766895c6",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/EAOCh_VOCATIONALOBSERVATIONCHECKLISTS.zip",
+    "entry": "S4 Term 1 Checklists/S4 TERM 1 AGRICULTURE.pdf",
+    "sha256": "ecf7bc0d5a01dd8640a9786407a7a88d9e1c02d222fb4a9e54076513edd562cb",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/EAOCh_VOCATIONALOBSERVATIONCHECKLISTS.zip",
+    "entry": "S4 Term 1 Checklists/S4 TERM 1 ART AND DESIGN.pdf",
+    "sha256": "3cfea93804d81128dfadda30b5a7d271f6d104fb36eb0e1a52ca276f6352957a",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/EAOCh_VOCATIONALOBSERVATIONCHECKLISTS.zip",
+    "entry": "S4 Term 1 Checklists/S4 TERM 1 ENTREPRENUERSHIP.pdf",
+    "sha256": "8318543821353cb6eb32be3f9eaacfde83dbdb53d6d3550d8eae14dede486ff2",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/EAOCh_VOCATIONALOBSERVATIONCHECKLISTS.zip",
+    "entry": "S4 Term 1 Checklists/S4 TERM 1 INFORMATION AND COMMUNICATION TECHNOLOGY.pdf",
+    "sha256": "063de79818dd1f7774599789c453523a9a87f9da34b96f8f5397c225a88c48ff",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/EAOCh_VOCATIONALOBSERVATIONCHECKLISTS.zip",
+    "entry": "S4 Term 1 Checklists/S4 TERM 1 NFT.pdf",
+    "sha256": "e0991493ff97e7c6478e1cf2f431c60dfea0828691539cccbd95ef8a32a6339f",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/EAOCh_VOCATIONALOBSERVATIONCHECKLISTS.zip",
+    "entry": "S4 Term 1 Checklists/S4 TERM 1 PERFORMING ARTS.pdf",
+    "sha256": "882691978fb1dc4aec05f6e9f830fd971960ff980ebf4f68f11a788d32275ff5",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/EAOCh_VOCATIONALOBSERVATIONCHECKLISTS.zip",
+    "entry": "S4 Term 1 Checklists/S4 TERM 1 PHYSICAL EDUCATION.pdf",
+    "sha256": "cd3ebc1198272c113e0065123fa6b07a2eb7b2b23686e88314843a5e2662fadc",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/EAOCh_VOCATIONALOBSERVATIONCHECKLISTS.zip",
+    "entry": "S4 Term 1 Checklists/S4 TERM 1 TECHNOLOGY AND DESIGN.pdf",
+    "sha256": "55893d3f46cd7e17eab2f86e3b8385f586460189140073e1d3285e5dccfc134c",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/EAOCh_VOCATIONALOBSERVATIONCHECKLISTS.zip",
+    "entry": "S4 Term 2 Checklists/S4 TERM 2 AGRICULTURE.pdf",
+    "sha256": "913840a85cd84b963e5cf65bf2d0db27b0e5c582df8b19e6cdda9d7f350c6235",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/EAOCh_VOCATIONALOBSERVATIONCHECKLISTS.zip",
+    "entry": "S4 Term 2 Checklists/S4 TERM 2 ART AND DESIGN.pdf",
+    "sha256": "f4af128bcec190a1c98a2e89f0b7f13117f8fd4c381e7894b4738badf1f2be25",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/EAOCh_VOCATIONALOBSERVATIONCHECKLISTS.zip",
+    "entry": "S4 Term 2 Checklists/S4 TERM 2 ENTREPRENUERSHIP.pdf",
+    "sha256": "b2fe7168b9a7ecae69670f9915d1f0b7b202d7baea236f63d15e096a32febef1",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/EAOCh_VOCATIONALOBSERVATIONCHECKLISTS.zip",
+    "entry": "S4 Term 2 Checklists/S4 TERM 2 INFORMATION AND COMMUNICATION TECHNOLOGY.pdf",
+    "sha256": "0c42861a8256319a1d7138367321b73771199c194e9f6279701a6413963c2a67",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/EAOCh_VOCATIONALOBSERVATIONCHECKLISTS.zip",
+    "entry": "S4 Term 2 Checklists/S4 TERM 2 PERFORMING ARTS.pdf",
+    "sha256": "e2de42b14332d51012dbdb015a67ed1d1a37852f27f38639416c53bd653f1dff",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/EAOCh_VOCATIONALOBSERVATIONCHECKLISTS.zip",
+    "entry": "S4 Term 2 Checklists/S4 TERM 2 PHYSICAL EDUCATION.pdf",
+    "sha256": "5fdb23e24226430d224d0f7a2622a907f2dc17bc2090c56aaef9caa68a2c42db",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/EAOCh_VOCATIONALOBSERVATIONCHECKLISTS.zip",
+    "entry": "S4 Term 2 Checklists/S4 TERM 2 TECHNOLOGY AND DESIGN.pdf",
+    "sha256": "f0fdea1898994669f90c67c9e64a9a97e94be28883b1645a10f619139db9039f",
+    "review_status": "pending_subject_review"
+  },
+  {
+    "archive": "docs/curriculum/sources/EAOCh_VOCATIONALOBSERVATIONCHECKLISTS.zip",
+    "entry": "S4 Term 2 Checklists/S4 TERM 2 NFT.pdf",
+    "sha256": "079691f2642761ef1a0f1c972fffc490f73a7265a5b361796c574cdec5950994",
+    "review_status": "pending_subject_review"
+  }
+]

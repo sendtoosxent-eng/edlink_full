@@ -237,7 +237,7 @@
                     <div x-cloak x-show="open === '{{ $key }}' && !$store.ui.collapsed" class="nav-submenu space-y-1">
                         @foreach($group['items'] as $item)
                             @continue($item['route'] === 'subject-selections.index' && auth()->user()->school?->school_type !== 'secondary')
-                            @continue($item['route'] === 'fee-payments.index' && ! auth()->user()->hasPermission('finance.payments') && ! auth()->user()->hasPermission('finance.adjustments'))
+                            @continue($item['route'] === 'fee-payments.index' && ! auth()->user()->hasPermission('finance.payments') && ! auth()->user()->hasPermission('finance.adjustments.request'))
                             @php($requiredPermission = match($item['route']) {
                                 'students.index', 'graduates.index', 'students.id-cards' => 'students.view', 'students.register', 'student-categories.index', 'students.portal-access' => 'students.manage', 'students.activities' => 'students.activities', 'promotions.index' => 'academics.promotions',
                                 'terms.index', 'fee-structures.index' => 'finance.ledger', 'expenses.index' => 'finance.expenses', 'accounting.index' => 'accounting.dashboard.view', 'accounting.reconciliations' => 'accounting.reconciliations.manage', 'accounting.assets' => 'accounting.assets.view',
@@ -278,6 +278,7 @@
             </a>
             @endif
             @include('partials.messages-nav')
+            @include('partials.curriculum-nav')
         </nav>
 
         <!-- Sidebar Footer Action Links -->

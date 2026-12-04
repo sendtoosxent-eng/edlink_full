@@ -1,0 +1,6 @@
+@foreach($attempt['competencies'] ?? [] as $competency)
+    <div class="mt-3 rounded-xl border bg-slate-50 p-3 text-xs"><b>{{ $competency['competency'] }}</b><p class="mt-1">Competency score: {{ $competency['calculation']['score'] === null ? 'Incomplete' : number_format($competency['calculation']['score'],4) }} / 3 · {{ $competency['calculation']['achievement']['grade'] }}</p><p>{{ $competency['calculation']['achievement']['descriptor'] }}</p>@foreach($competency['outcomes'] as $outcome)<p class="mt-1">{{ $outcome['code'] }} · {{ $outcome['outcome'] }} · {{ $competency['calculation']['inputs'][$outcome['id']] ?? 'Not assessed' }}</p>@endforeach</div>
+@endforeach
+@if(!empty($attempt['generic_skills']))<p class="mt-2 text-xs"><b>Generic skills:</b> {{ $attempt['generic_skills'] }}</p>@endif
+@if(!empty($attempt['values_comment']))<p class="mt-2 text-xs"><b>Values:</b> {{ $attempt['values_comment'] }}</p>@endif
+@foreach($attempt['constructs'] ?? [] as $construct)<p class="mt-2 text-xs">Construct {{ $construct['code'] }} · {{ $construct['raw_score'] }}/{{ $construct['maximum'] }} · weight {{ $construct['achievement_weight'] ?? 'Review required' }} · {{ $construct['descriptor'] }}</p>@endforeach

@@ -26,15 +26,15 @@ class EnsureDesignationAccess
             'students.register', 'student-categories.index', 'students.portal-access', 'students.profile.status' => 'students.manage',
             'students.activities', 'students.activities.export' => null,
             'fee-payments.index' => null,
-            'fee-adjustments.index' => 'finance.adjustments',
+            'fee-adjustments.index' => 'finance.adjustments.approve',
             'terms.index', 'fee-structures.index' => 'finance.ledger',
             'expenses.index' => 'finance.expenses',
             'finance.ledger' => null,
             'finance.ledger.approve', 'finance.ledger.reject', 'finance.ledger.reverse', 'finance.accounts.store',
             'finance.transfers.store', 'finance.transfers.approve' => 'finance.ledger',
             'accounting.index' => 'accounting.dashboard.view', 'accounting.exports' => 'accounting.reports.export', 'accounting.assets' => 'accounting.assets.view',
-            'accounting.reconciliations', 'accounting.reconciliations.store', 'accounting.reconciliations.reopen',
-            'accounting.fee-adjustments.review' => 'accounting.reconciliations.manage',
+            'accounting.reconciliations', 'accounting.reconciliations.store', 'accounting.reconciliations.reopen' => 'accounting.reconciliations.manage',
+            'accounting.fee-adjustments.review' => 'finance.adjustments.approve',
             'attendance.index' => 'attendance.daily',
             'attendance.subject' => 'attendance.subject',
             'attendance.reports' => 'attendance.reports',
@@ -83,7 +83,7 @@ class EnsureDesignationAccess
         $user = $request->user();
         if ($route === 'fee-payments.index') {
             abort_unless(
-                $user?->hasPermission('finance.payments') || $user?->hasPermission('finance.adjustments'),
+                $user?->hasPermission('finance.payments') || $user?->hasPermission('finance.adjustments.request'),
                 403
             );
 

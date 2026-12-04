@@ -1,0 +1,43 @@
+{
+  "tool": "pest",
+  "result": "failed",
+  "tests": 81,
+  "passed": 73,
+  "assertions": 819,
+  "duration_ms": 495661,
+  "failed": 8,
+  "failures": [
+    {
+      "test": "daily_attendance_can_be_saved_again_without_creating_a_duplicate_record",
+      "message": "Failed asserting that 0 is identical to 1."
+    },
+    {
+      "test": "it_offers_every_configured_demo_role_from_the_landing_page",
+      "message": "s=\"edlink-privacy-preferences\" type=\"button\" data-privacy-preferences aria-expanded=\"false\">Privacy preferences</button>\\n\n</div>\\n\n</body>\\n\n</html>\\n\n' [UTF-8](length: 54291) contains \"http://localhost/login?demo=administrator\" [ASCII](length: 41)."
+    },
+    {
+      "test": "it_keeps_demo_roles_available_when_deployed_configuration_is_stale",
+      "message": "on class=\"edlink-privacy-preferences\" type=\"button\" data-privacy-preferences aria-expanded=\"false\">Privacy preferences</button>\\n\n</div>\\n\n</body>\\n\n</html>\\n\n' [UTF-8](length: 54291) contains \"http://localhost/login?demo=parent\" [ASCII](length: 34)."
+    },
+    {
+      "test": "it_continues_learners_in_the_same_class_between_terms_one_and_two",
+      "message": "Failed asserting that false matches expected true."
+    },
+    {
+      "test": "it_publishes_the_complete_editor_payload_and_preserves_unrelated_content_on_partial_edits",
+      "message": "tion>\\n\n    <button class=\"edlink-privacy-preferences\" type=\"button\" data-privacy-preferences aria-expanded=\"false\">Privacy preferences</button>\\n\n</div>\\n\n</body>\\n\n</html>\\n\n' [UTF-8](length: 54299) contains \"Approved reviewer\" [ASCII](length: 17)."
+    },
+    {
+      "test": "it_notifies_linked_parents_with_a_secure_PDF_receipt_after_payment_posting",
+      "message": "Expected response status code [404] but received 403.\nFailed asserting that 403 is identical to 404."
+    },
+    {
+      "test": "it_includes_unpublished_assigned_marks_and_all_current_term_lessons_on_the_teacher_dashboard",
+      "message": "Failed asserting that 0 is identical to 75."
+    },
+    {
+      "test": "it_notifies_portal_linked_and_guardian_linked_parents_when_attendance_is_saved_and_corrected",
+      "message": "Failed asserting that a row in the table [school_notifications] matches the attributes {\n    \"user_id\": 2,\n    \"student_id\": 1,\n    \"category\": \"daily_attendance\",\n    \"title\": \"Daily attendance: Present\"\n}.\n\nThe table is empty."
+    }
+  ]
+}

@@ -35,9 +35,17 @@ class ExamSetup extends Component
 
     public string $weighting = '1';
 
+    public bool $curriculumMode = false;
+
     public function mount(): void
     {
+        $this->curriculumMode = request()->boolean('curriculum') && Auth::user()->school?->school_type === 'secondary';
         $this->authorizeManagement();
+    }
+
+    public function updatedCurriculumMode(bool $enabled): void
+    {
+        abort_unless(! $enabled || Auth::user()->school?->school_type === 'secondary', 404);
     }
 
     public function updatedClassId(): void
@@ -177,6 +185,8 @@ class ExamSetup extends Component
     public function render()
     {
         $school = Auth::user()->school;
+        $showCurriculumMode = $school?->school_type === 'secondary';
+        if (! $showCurriculumMode) $this->curriculumMode = false;
         $currentTerm = $school->currentTerm();
         $categoryGroup = $currentTerm && $this->classId !== ''
             ? $this->groupForClass($school->id, $currentTerm->id, (int) $this->classId)
@@ -213,6 +223,7 @@ class ExamSetup extends Component
             'subjects' => $subjects,
             'exams' => $exams,
             'categoryOptions' => $categoryOptions,
+            'showCurriculumMode' => $showCurriculumMode,
             'pageTitle' => 'Exam Setup',
         ]);
     }
