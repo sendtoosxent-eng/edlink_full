@@ -220,7 +220,22 @@ class StaffWorkbench extends Component
                     // Prefer the explicit teacher/cover assignment. Older timetable
                     // rows may not have a user_id, so resolve those from the
                     // teacher's subject allocation or class-teacher responsibility.
-                    $query->whereIn('timetable_slots.user_id', TeacherAcademicScope::teachingOwnerIds($user));
+                    $query->where(function ($assigned) use ($user) {
+                        $assigned->whereIn('timetable_slots.user_id', TeacherAcademicScope::teachingOwnerIds($user))
+                            ->whereNotExists(function ($cover) use ($user) {
+                                $cover->selectRaw('1')->from('lesson_cover_assignments')
+                                    ->whereColumn('lesson_cover_assignments.timetable_slot_id', 'timetable_slots.id')
+                                    ->whereDate('lesson_cover_assignments.lesson_date', today())
+                                    ->where('lesson_cover_assignments.status', 'active')
+                                    ->where('lesson_cover_assignments.replacement_teacher_id', '!=', $user->id);
+                            });
+                    })->orWhereExists(function ($cover) use ($user) {
+                        $cover->selectRaw('1')->from('lesson_cover_assignments')
+                            ->whereColumn('lesson_cover_assignments.timetable_slot_id', 'timetable_slots.id')
+                            ->whereDate('lesson_cover_assignments.lesson_date', today())
+                            ->where('lesson_cover_assignments.status', 'active')
+                            ->where('lesson_cover_assignments.replacement_teacher_id', $user->id);
+                    });
 
                     if ($assignments->isNotEmpty() || $classTeacherClasses->isNotEmpty()) {
                         $query->orWhere(function ($unassigned) use ($assignments, $classTeacherClasses) {

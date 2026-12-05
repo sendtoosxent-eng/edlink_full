@@ -26,8 +26,22 @@ class LessonAbsenceController extends ApiController
             ->leftJoin('streams', 'streams.id', '=', 'timetable_slots.stream_id')
             ->where('timetable_slots.id', $lesson)->where('timetable_slots.school_id', $user->school_id)
             ->where('timetable_slots.term_id', $term->id)
-            ->whereIn('timetable_slots.user_id', TeacherAcademicScope::teachingOwnerIds($user, $term->id))
-            ->select('timetable_slots.*', 'subjects.name as subject', 'school_classes.name as class_name', 'streams.name as stream_name')
+            ->where(function ($query) use ($user, $term) {
+                $query->whereIn('timetable_slots.user_id', TeacherAcademicScope::teachingOwnerIds($user, $term->id));
+                $assignments = TeacherAcademicScope::subjectAssignments($user, $term->id);
+                $classIds = TeacherAcademicScope::classIds($user);
+                if ($assignments->isNotEmpty() || $classIds->isNotEmpty()) {
+                    $query->orWhere(function ($unassigned) use ($assignments, $classIds) {
+                        $unassigned->whereNull('timetable_slots.user_id')->where(function ($matches) use ($assignments, $classIds) {
+                            foreach ($assignments as $assignment) {
+                                $matches->orWhere(fn ($pair) => $pair->where('timetable_slots.school_class_id', $assignment->school_class_id)->where('timetable_slots.subject_id', $assignment->subject_id));
+                            }
+                            if ($classIds->isNotEmpty()) $matches->orWhereIn('timetable_slots.school_class_id', $classIds);
+                        });
+                    });
+                }
+            })
+            ->select('timetable_slots.*', 'subjects.name as subject', 'school_classes.name as class_name', 'school_classes.class_teacher_user_id', 'streams.name as stream_name')
             ->first();
         abort_unless($slot, 404);
         if ($slot->day_of_week !== now()->format('l') || $slot->ends_at <= now()->format('H:i:s')) {
@@ -44,7 +58,9 @@ class LessonAbsenceController extends ApiController
             $admins = User::where('school_id', $user->school_id)->whereKeyNot($user->id)
                 ->whereIn('role', ['admin', 'superadmin', 'academic_admin'])
                 ->where(fn ($query) => $query->whereNull('employment_status')->orWhere('employment_status', '!=', 'inactive'))->pluck('id');
-            if ($admins->isEmpty()) {
+            $recipients = $admins->concat(collect([$slot->class_teacher_user_id]))
+                ->filter(fn ($id) => $id && (int) $id !== (int) $user->id)->unique()->values();
+            if ($recipients->isEmpty()) {
                 throw ValidationException::withMessages(['lesson' => 'No active school administrator is available to receive this report. Please contact your school directly.']);
             }
             $report = LessonAbsenceReport::create([
@@ -58,7 +74,7 @@ class LessonAbsenceController extends ApiController
             $class = trim(($slot->class_name ?: 'Class').' '.($slot->stream_name ?? ''));
             $message = $user->name.' will not be able to attend '.$subject.' for '.$class.' on '.today()->format('d M Y')
                 .' from '.substr($slot->starts_at, 0, 5).' to '.substr($slot->ends_at, 0, 5).'. Please arrange lesson cover.';
-            foreach ($admins as $adminId) {
+            foreach ($recipients as $adminId) {
                 DB::table('school_notifications')->insert([
                     'school_id' => $user->school_id, 'user_id' => $adminId,
                     'title' => 'Teacher lesson absence reported', 'message' => $message,

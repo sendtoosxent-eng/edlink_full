@@ -378,7 +378,22 @@ class MobileDataController extends ApiController
             $assignments = TeacherAcademicScope::subjectAssignments($user, $user->school->currentTerm()?->id);
             $classIds = TeacherAcademicScope::classIds($user);
             $query->where(function ($scope) use ($user, $assignments, $classIds) {
-                $scope->whereIn('timetable_slots.user_id', TeacherAcademicScope::teachingOwnerIds($user));
+                $scope->where(function ($assigned) use ($user) {
+                    $assigned->whereIn('timetable_slots.user_id', TeacherAcademicScope::teachingOwnerIds($user))
+                        ->whereNotExists(function ($cover) use ($user) {
+                            $cover->selectRaw('1')->from('lesson_cover_assignments')
+                                ->whereColumn('lesson_cover_assignments.timetable_slot_id', 'timetable_slots.id')
+                                ->whereDate('lesson_cover_assignments.lesson_date', today())
+                                ->where('lesson_cover_assignments.status', 'active')
+                                ->where('lesson_cover_assignments.replacement_teacher_id', '!=', $user->id);
+                        });
+                })->orWhereExists(function ($cover) use ($user) {
+                    $cover->selectRaw('1')->from('lesson_cover_assignments')
+                        ->whereColumn('lesson_cover_assignments.timetable_slot_id', 'timetable_slots.id')
+                        ->whereDate('lesson_cover_assignments.lesson_date', today())
+                        ->where('lesson_cover_assignments.status', 'active')
+                        ->where('lesson_cover_assignments.replacement_teacher_id', $user->id);
+                });
 
                 if ($assignments->isNotEmpty() || $classIds->isNotEmpty()) {
                     $scope->orWhere(function ($unassigned) use ($assignments, $classIds) {
