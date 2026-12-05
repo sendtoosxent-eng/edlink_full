@@ -54,8 +54,9 @@ class Timetable extends Component
         if (! $class) throw ValidationException::withMessages(['classId'=>'Select a class belonging to this school.']);
         if ($data['streamId'] && ! Stream::where('school_id',$school->id)->where('school_class_id',$class->id)->whereKey($data['streamId'])->exists()) throw ValidationException::withMessages(['streamId'=>'Select a stream belonging to this class.']);
         if ($data['subjectId'] && ! Subject::where('school_id',$school->id)->whereKey($data['subjectId'])->exists()) throw ValidationException::withMessages(['subjectId'=>'Select a subject belonging to this school.']);
-        if ($data['teacherId'] && ! User::with('activeLeaves')->where('school_id',$school->id)->where('employment_status','active')->whereKey($data['teacherId'])->exists()) throw ValidationException::withMessages(['teacherId'=>'Select an active staff member from this school.']);
-        if ($data['teacherId'] && User::findOrFail($data['teacherId'])->isOnLeave()) throw ValidationException::withMessages(['teacherId' => 'This teacher is on leave. Choose an available teacher.']);
+        $selectedTeacher = $data['teacherId'] ? User::with('activeLeaves')->where('school_id', $school->id)->where('employment_status', 'active')->find($data['teacherId']) : null;
+        if ($data['teacherId'] && ! $selectedTeacher) throw ValidationException::withMessages(['teacherId'=>'Select an active staff member from this school.']);
+        if ($selectedTeacher?->isOnLeave()) throw ValidationException::withMessages(['teacherId' => 'This teacher is on leave. Choose an available teacher.']);
         if (! $data['subjectId'] && blank($data['label'])) throw ValidationException::withMessages(['label'=>'Choose a subject or enter a label such as Break or Assembly.']);
 
         $overlap = fn ($query) => $query->where('timetable_slots.starts_at','<',$data['endsAt'])->where('timetable_slots.ends_at','>',$data['startsAt'])->when($this->editingId,fn($q)=>$q->where('timetable_slots.id','!=',$this->editingId));
@@ -66,12 +67,33 @@ class Timetable extends Component
         }
         $classConflict = $classSchedule->exists();
         if ($classConflict) throw ValidationException::withMessages(['startsAt'=>'This class or stream already has an activity during that time.']);
-        if ($data['teacherId']) {
+        if ($selectedTeacher) {
             $teacherConflict = $overlap(clone $base)
                 ->leftJoin('school_classes', 'school_classes.id', '=', 'timetable_slots.school_class_id')
                 ->leftJoin('streams', 'streams.id', '=', 'timetable_slots.stream_id')
                 ->leftJoin('subjects', 'subjects.id', '=', 'timetable_slots.subject_id')
-                ->whereIn('timetable_slots.user_id', \App\Support\TeacherAcademicScope::teachingOwnerIds(User::findOrFail($data['teacherId'])))
+                ->where(function ($query) use ($selectedTeacher, $term) {
+                    $query->whereIn('timetable_slots.user_id', \App\Support\TeacherAcademicScope::teachingOwnerIds($selectedTeacher, $term->id));
+                    $assignments = \App\Support\TeacherAcademicScope::subjectAssignments($selectedTeacher, $term->id);
+                    $classTeacherIds = \App\Support\TeacherAcademicScope::classIds($selectedTeacher);
+                    if ($assignments->isNotEmpty() || $classTeacherIds->isNotEmpty()) {
+                        $query->orWhere(function ($unassigned) use ($assignments, $classTeacherIds) {
+                            $unassigned->whereNull('timetable_slots.user_id')->where(function ($matches) use ($assignments, $classTeacherIds) {
+                                foreach ($assignments as $assignment) {
+                                    $matches->orWhere(fn ($pair) => $pair->where('timetable_slots.school_class_id', $assignment->school_class_id)->where('timetable_slots.subject_id', $assignment->subject_id));
+                                }
+                                if ($classTeacherIds->isNotEmpty()) $matches->orWhereIn('timetable_slots.school_class_id', $classTeacherIds);
+                            });
+                        });
+                    }
+                    $query->orWhereExists(function ($cover) use ($selectedTeacher) {
+                        $cover->selectRaw('1')->from('lesson_cover_assignments')
+                            ->whereColumn('lesson_cover_assignments.timetable_slot_id', 'timetable_slots.id')
+                            ->whereDate('lesson_cover_assignments.lesson_date', today())
+                            ->where('lesson_cover_assignments.status', 'active')
+                            ->where('lesson_cover_assignments.replacement_teacher_id', $selectedTeacher->id);
+                    });
+                })
                 ->first([
                     'timetable_slots.starts_at', 'timetable_slots.ends_at', 'timetable_slots.label',
                     'school_classes.name as class_name', 'streams.name as stream_name', 'subjects.name as subject_name',
