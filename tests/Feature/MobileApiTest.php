@@ -309,6 +309,21 @@ it('includes unpublished assigned marks and all current term lessons on the teac
     $this->getJson('/api/v1/dashboard')->assertOk()->assertJsonCount(6, 'data.today_timetable')->assertJsonPath('data.analytics.performance_labels.0', 'Mathematics')->assertJsonPath('data.analytics.performance_series.0', 75)->assertJsonStructure(['data' => ['today_timetable' => [['starts_at_iso', 'ends_at_iso', 'stream_name']]]]);
 });
 
+it('shows mobile teacher lessons when a timetable slot has no direct teacher id', function () {
+    $data = mobileFixture();
+    DB::table('timetable_slots')->insert([
+        'school_id' => $data['school']->id, 'term_id' => $data['term']->id, 'school_class_id' => $data['class']->id,
+        'subject_id' => $data['subject']->id, 'user_id' => null, 'day_of_week' => now()->format('l'),
+        'starts_at' => '09:00:00', 'ends_at' => '10:00:00', 'created_at' => now(), 'updated_at' => now(),
+    ]);
+    Sanctum::actingAs($data['teacher'], ['mobile']);
+
+    $this->getJson('/api/v1/dashboard')->assertOk()
+        ->assertJsonCount(1, 'data.today_timetable')
+        ->assertJsonPath('data.today_timetable.0.subject', 'Mathematics')
+        ->assertJsonPath('data.next_lesson.starts_at', '09:00:00');
+});
+
 it('shares filtered web attendance summaries and a real Excel workbook with teachers only', function () {
     $data = mobileFixture();
     $data['class']->update(['class_teacher_user_id' => $data['teacher']->id]);

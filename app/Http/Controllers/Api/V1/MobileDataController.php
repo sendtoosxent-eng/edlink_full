@@ -368,10 +368,35 @@ class MobileDataController extends ApiController
             ->when($user->school->currentTerm(), fn ($q, $term) => $q->where('timetable_slots.term_id', $term->id))
             ->select(['timetable_slots.id', 'timetable_slots.school_class_id', 'timetable_slots.subject_id', 'day_of_week', 'starts_at', 'ends_at', 'label', 'subjects.name as subject', 'school_classes.name as class_name', 'streams.name as stream_name']);
         if ($student) {
-            $query->where('timetable_slots.school_class_id', $student->school_class_id)
+            $term = $user->school->currentTerm();
+            $enrolmentClassId = $term ? \App\Models\StudentEnrolment::where('school_id', $user->school_id)
+                ->where('student_id', $student->id)->where('term_id', $term->id)->value('school_class_id') : null;
+            $classIds = collect([$enrolmentClassId, $student->school_class_id])->filter()->unique()->values();
+            $query->whereIn('timetable_slots.school_class_id', $classIds)
                 ->where(fn ($q) => $q->whereNull('timetable_slots.stream_id')->orWhere('timetable_slots.stream_id', $student->stream_id));
         } else {
-            $query->whereIn('timetable_slots.user_id', \App\Support\TeacherAcademicScope::teachingOwnerIds($user));
+            $assignments = TeacherAcademicScope::subjectAssignments($user, $user->school->currentTerm()?->id);
+            $classIds = TeacherAcademicScope::classIds($user);
+            $query->where(function ($scope) use ($user, $assignments, $classIds) {
+                $scope->whereIn('timetable_slots.user_id', TeacherAcademicScope::teachingOwnerIds($user));
+
+                if ($assignments->isNotEmpty() || $classIds->isNotEmpty()) {
+                    $scope->orWhere(function ($unassigned) use ($assignments, $classIds) {
+                        $unassigned->whereNull('timetable_slots.user_id')->where(function ($matches) use ($assignments, $classIds) {
+                            foreach ($assignments as $assignment) {
+                                $matches->orWhere(function ($pair) use ($assignment) {
+                                    $pair->where('timetable_slots.school_class_id', $assignment->school_class_id)
+                                        ->where('timetable_slots.subject_id', $assignment->subject_id);
+                                });
+                            }
+
+                            if ($classIds->isNotEmpty()) {
+                                $matches->orWhereIn('timetable_slots.school_class_id', $classIds);
+                            }
+                        });
+                    });
+                }
+            });
         }
 
         return $query;
