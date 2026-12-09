@@ -28,7 +28,7 @@
             <a href="{{ $landing['navigation_main'] }}">{{ $landing['navigation_home'] }}</a><a href="{{ $landing['navigation_about'] }}">{{ $landing['navigation_about_us'] }}</a><a href="{{ $landing['navigation_features_11'] }}">{{ $landing['navigation_features'] }}</a><a href="{{ $landing['navigation_desktop'] }}">{{ $landing['navigation_desktop_app'] }}</a><a href="{{ $landing['navigation_pricing_13'] }}">{{ $landing['navigation_pricing'] }}</a><a href="{{ $landing['navigation_contact_14'] }}">{{ $landing['navigation_contact'] }}</a>
         </nav>
         <div class="header-actions">
-            <a class="button small" href="{{ $landing['navigation_demo_access'] }}">{{ $landing['navigation_try_a_demo'] }} @include('partials.landing-icon', ['name' =>'diagonal'])</a>
+            <a class="button small" href="{{ $landing['navigation_demo_access'] }}">{{ $landing['navigation_try_a_demo'] }}</a>
             <a class="icon-button" href="{{ $landing['navigation_login_link'] }}" aria-label="Sign in to Edlink">@include('partials.landing-icon', ['name' =>'people'])</a>
             <button class="icon-button" type="button" data-theme-toggle aria-label="Switch to dark mode">@include('partials.landing-icon', ['name' =>'moon'])</button>
             <button class="icon-button nav-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" aria-label="Open navigation">@include('partials.landing-icon', ['name' =>'menu'])</button>
@@ -47,8 +47,8 @@
                 <h1 id="hero-heading">{{ $landing['hero_title'] }} <span>{{ $landing['hero_highlight'] }}</span> {{ $landing['hero_title_suffix'] }}</h1>
                 <p>{{ $landing['hero_description'] }}</p>
                 <div class="hero-ctas">
-                    <a class="button" href="{{ $landing['hero_demo_access'] }}">{{ $landing['primary_cta'] }} @include('partials.landing-icon', ['name' =>'diagonal'])</a>
-                    <a class="button hero-login" href="{{ $landing['hero_login_link'] }}">{{ $landing['hero_login_label'] }} @include('partials.landing-icon', ['name' => 'arrow'])</a>
+                    <a class="button" href="{{ $landing['hero_demo_access'] }}">{{ $landing['primary_cta'] }}</a>
+                    <a class="button hero-login" href="{{ $landing['hero_login_link'] }}">{{ $landing['hero_login_label'] }}</a>
                 </div>
                 <div class="hero-domains" aria-label="Connected school services">
                     <span>@include('partials.landing-icon', ['name' =>'people']) {{ $landing['hero_students'] }}</span><span>@include('partials.landing-icon', ['name' =>'book']) {{ $landing['hero_academics'] }}</span><span>@include('partials.landing-icon', ['name' =>'receipt']) {{ $landing['hero_finance'] }}</span><span>@include('partials.landing-icon', ['name' =>'message']) {{ $landing['hero_families'] }}</span>
@@ -64,7 +64,7 @@
     </section>
 
     <section class="container benefits" aria-label="Our goals and benefits">
-        <div class="benefits-intro"><span class="eyebrow">{{ $landing['benefits_why_schools_choose_edlink'] }}</span><h2>{{ $landing['benefits_our_goals_benefits'] }}</h2><a class="button small" href="{{ $landing['benefits_about'] }}">{{ $landing['benefits_find_out_more'] }} @include('partials.landing-icon', ['name' =>'arrow'])</a></div>
+        <div class="benefits-intro"><span class="eyebrow">{{ $landing['benefits_why_schools_choose_edlink'] }}</span><h2>{{ $landing['benefits_our_goals_benefits'] }}</h2><a class="button small" href="{{ $landing['benefits_about'] }}">{{ $landing['benefits_find_out_more'] }}</a></div>
         @foreach([
             ['people', $landing['benefits_less_paperwork'], $landing['benefits_keep_learner_and_staff_records_together_instead_of_s']],
             ['receipt', $landing['benefits_clearer_finances'], $landing['benefits_track_school_fees_payments_and_outstanding_balances']],
@@ -92,7 +92,7 @@
                     <div class="feature-line">@include('partials.landing-icon', ['name' =>'shield']) {{ $landing['about_separate_school_records_controlled_access'] }}</div>
                     <div class="feature-line">@include('partials.landing-icon', ['name' =>'laptop']) {{ $landing['about_web_mobile_and_windows_desktop'] }}</div>
                 </div>
-                <a class="button" href="{{ $landing['about_demo_access'] }}">{{ $landing['about_meet_your_new_school_workspace'] }} @include('partials.landing-icon', ['name' =>'arrow'])</a>
+                <a class="button" href="{{ $landing['about_demo_access'] }}">{{ $landing['about_meet_your_new_school_workspace'] }}</a>
             </div>
         </div>
     </section>
@@ -107,17 +107,17 @@
                     ['receipt', $landing['features_school_fees_accounting'], $landing['features_record_payments_issue_receipts_follow_balances_and_k'], 'features_image_3', 'bursar'],
                     ['book', $landing['features_academics_report_cards'], $landing['features_enter_marks_review_results_and_prepare_reports_with'], 'features_image_4', 'subject-teacher'],
                 ] as [$icon, $title, $description, $image, $role])
-                    <article class="service-card"><div><h3>{{ $title }}</h3><p>{{ $description }}</p><a class="text-link" href="{{ $landing['role_'.$role.'_link'] ?? route('login', ['demo' => $role]) }}">{{ $landing['features_explore_the_workspace'] }} @include('partials.landing-icon', ['name' =>'diagonal'])</a></div><div class="service-image"><img src="{{ \App\Models\LandingPageSetting::assetUrl($landing, $image) }}" alt="{{ $title }}" width="165" height="165" loading="lazy"><span class="round-icon">@include('partials.landing-icon', ['name' =>$icon])</span></div></article>
+                    <article class="service-card"><div><h3>{{ $title }}</h3><p>{{ $description }}</p><a class="text-link" href="{{ $landing['role_'.$role.'_link'] ?? route('login', ['demo' => $role]) }}">{{ $landing['features_explore_the_workspace'] }}</a></div><div class="service-image"><img src="{{ \App\Models\LandingPageSetting::assetUrl($landing, $image) }}" alt="{{ $title }}" width="165" height="165" loading="lazy"><span class="round-icon">@include('partials.landing-icon', ['name' =>$icon])</span></div></article>
                 @endforeach
             </div>
-            <div class="center after-grid"><a class="button" href="{{ $landing['features_demo_access'] }}">{{ $landing['features_see_edlink_in_action'] }} @include('partials.landing-icon', ['name' =>'arrow'])</a></div>
+            <div class="center after-grid"><a class="button" href="{{ $landing['features_demo_access'] }}">{{ $landing['features_see_edlink_in_action'] }}</a></div>
         </div>
     </section>
 
     <section class="spotlight" id="edlink-impact" aria-labelledby="people-heading">
         <div class="container">
             <div class="spotlight-layout">
-                <div class="spotlight-copy"><span class="eyebrow">{{ $landing['edlink_impact_built_around_your_school'] }}</span><h2 id="people-heading">{{ $landing['edlink_impact_one_connected_platform'] }}<br><em>{{ $landing['edlink_impact_a_better_school_day'] }}</em></h2><p>{{ $landing['edlink_impact_from_admissions_and_attendance_to_fees_results_and_p'] }}</p><div class="small-proof">@include('partials.landing-icon', ['name' =>'shield'])<div><strong>{{ $landing['edlink_impact_clarity_for_every_role'] }}</strong>{{ $landing['edlink_impact_school_records_permissions_and_audit_history'] }}</div></div><a class="button" href="{{ $landing['edlink_impact_demo_access'] }}">{{ $landing['edlink_impact_discover_edlink'] }} @include('partials.landing-icon', ['name' =>'diagonal'])</a></div>
+                <div class="spotlight-copy"><span class="eyebrow">{{ $landing['edlink_impact_built_around_your_school'] }}</span><h2 id="people-heading">{{ $landing['edlink_impact_one_connected_platform'] }}<br><em>{{ $landing['edlink_impact_a_better_school_day'] }}</em></h2><p>{{ $landing['edlink_impact_from_admissions_and_attendance_to_fees_results_and_p'] }}</p><div class="small-proof">@include('partials.landing-icon', ['name' =>'shield'])<div><strong>{{ $landing['edlink_impact_clarity_for_every_role'] }}</strong>{{ $landing['edlink_impact_school_records_permissions_and_audit_history'] }}</div></div><a class="button" href="{{ $landing['edlink_impact_demo_access'] }}">{{ $landing['edlink_impact_discover_edlink'] }}</a></div>
                 <div class="spotlight-person"><img src="{{ \App\Models\LandingPageSetting::assetUrl($landing, 'edlink_impact_image_1') }}" alt="{{ $landing['accessibility_edlink_accessible_from_a_phone'] }}" width="390" height="370" loading="lazy"><span class="floating-icon">@include('partials.landing-icon', ['name' =>'check'])</span><div class="float-note">@include('partials.landing-icon', ['name' =>'globe'])<div><strong>{{ $landing['edlink_impact_school_stays_connected'] }}</strong>{{ $landing['edlink_impact_at_your_desk_or_on_the_move'] }}</div></div></div>
             </div>
             <div class="stats impact-stats" data-animated-stats>
@@ -166,7 +166,7 @@
                             @foreach($features as $feature)<li><span class="feature-dot" aria-hidden="true"></span><span>{{ $feature }}</span></li>@endforeach
                         </ul>
                         <div class="plan-footer">
-                            <a class="button" href="{{ $loop->last ? $landing['pricing_contact_link'] : $landing['pricing_start_link'] }}">{{ $loop->last ? $landing['pricing_contact_button'] : $landing['pricing_start_button'] }} <span class="plan-action-icon">@include('partials.landing-icon', ['name' =>'arrow'])</span></a>
+                            <a class="button" href="{{ $loop->last ? $landing['pricing_contact_link'] : $landing['pricing_start_link'] }}">{{ $loop->last ? $landing['pricing_contact_button'] : $landing['pricing_start_button'] }}</a>
                         </div>
                     </article>
                 @endforeach
@@ -186,7 +186,7 @@
                     <div class="form-row"><label><span class="sr-only">{{ $landing['contact_your_name'] }}</span><input required name="name" value="{{ old('name') }}" autocomplete="name" placeholder="{{ $landing['accessibility_your_name'] }}" maxlength="255"></label><label><span class="sr-only">{{ $landing['contact_email_address'] }}</span><input required type="email" name="email" value="{{ old('email') }}" autocomplete="email" placeholder="{{ $landing['accessibility_email_address'] }}" maxlength="255"></label></div>
                     <label><span class="sr-only">{{ $landing['contact_subject'] }}</span><input required name="subject" value="{{ old('subject') }}" placeholder="{{ $landing['accessibility_how_can_we_help_your_school'] }}" maxlength="255"></label>
                     <label><span class="sr-only">{{ $landing['contact_your_message'] }}</span><textarea required name="message" rows="4" placeholder="{{ $landing['accessibility_tell_us_a_little_about_your_school'] }}" maxlength="5000">{{ old('message') }}</textarea></label>
-                    <button class="button" type="submit">{{ $landing['contact_send_message'] }} @include('partials.landing-icon', ['name' =>'diagonal'])</button>
+                    <button class="button" type="submit">{{ $landing['contact_send_message'] }}</button>
                 </form>
                 <div class="contact-methods"><a href="https://wa.me/{{ $landing['whatsapp'] }}" target="_blank" rel="noopener noreferrer">@include('partials.landing-icon', ['name' =>'message']) {{ $landing['contact_whatsapp_us'] }}</a><a href="tel:{{ preg_replace('/[^0-9+]/', '', $landing['phone']) }}">@include('partials.landing-icon', ['name' => 'phone']) {{ $landing['phone'] }}</a></div>
             </div>
@@ -199,10 +199,10 @@
     <section id="demo-access" class="section">
         <div class="container demo-layout">
             <div class="role-grid">
-                @foreach(\App\Support\DemoAccounts::roles() as $role =>$account)<a class="role-card" href="{{ $landing['role_'.$role.'_link'] ?? route('login', ['demo' => $role]) }}">@include('partials.trial-avatar', ['avatarKey' => 'role_'.$role.'_portrait', 'avatarIndex' => ['administrator' => 0, 'class-teacher' => 1, 'subject-teacher' => 2, 'bursar' => 3, 'parent' => 4, 'student' => 5][$role] ?? 0, 'avatarSettings' => $landing])<h3>{{ $landing['role_'.$role.'_label'] ?? $account['label'] }}</h3><p>{{ $landing['role_'.$role.'_description'] ?? $account['description'] }}</p><span class="role-action">{{ $landing['demo_access_open_demo_login'] }} @include('partials.landing-icon', ['name' =>'arrow'])</span></a>
+                @foreach(\App\Support\DemoAccounts::roles() as $role =>$account)<a class="role-card" href="{{ $landing['role_'.$role.'_link'] ?? route('login', ['demo' => $role]) }}">@include('partials.trial-avatar', ['avatarKey' => 'role_'.$role.'_portrait', 'avatarIndex' => ['administrator' => 0, 'class-teacher' => 1, 'subject-teacher' => 2, 'bursar' => 3, 'parent' => 4, 'student' => 5][$role] ?? 0, 'avatarSettings' => $landing])<h3>{{ $landing['role_'.$role.'_label'] ?? $account['label'] }}</h3><p>{{ $landing['role_'.$role.'_description'] ?? $account['description'] }}</p><span class="role-action">{{ $landing['demo_access_open_demo_login'] }}</span></a>
                 @endforeach
             </div>
-            <div class="demo-copy"><span class="eyebrow">{{ $landing['demo_access_find_your_place_in_edlink'] }}</span><h2>{{ $landing['demo_access_choose_whose_workspace_you_want_to_explore'] }}</h2><p>{{ $landing['demo_access_pick_a_role_to_open_the_matching_demo_login_see_how'] }}</p><a class="button" href="{{ $landing['navigation_login_link'] }}">{{ $landing['demo_access_i_already_have_an_account'] }} @include('partials.landing-icon', ['name' =>'arrow'])</a>
+            <div class="demo-copy"><span class="eyebrow">{{ $landing['demo_access_find_your_place_in_edlink'] }}</span><h2>{{ $landing['demo_access_choose_whose_workspace_you_want_to_explore'] }}</h2><p>{{ $landing['demo_access_pick_a_role_to_open_the_matching_demo_login_see_how'] }}</p><a class="button" href="{{ $landing['navigation_login_link'] }}">{{ $landing['demo_access_i_already_have_an_account'] }}</a>
                 <div class="faq" aria-label="Frequently asked questions">
                     @foreach([
                         [$landing['demo_access_how_long_is_the_free_demo'], $landing['demo_access_explore_edlink_for_10_days_with_no_payment_card_requ']],
@@ -223,7 +223,7 @@
                     ['people', $landing['guides_school_administration'], $landing['guides_bring_every_learner_into_focus'], $landing['guides_admissions_classes_staff_and_parent_links_organised'], 'guides_image_1', 'administrator'],
                     ['book', $landing['guides_teaching_learning'], $landing['guides_give_teachers_a_clearer_day'], $landing['guides_attendance_marks_and_homework_in_one_workspace_shape'], 'guides_image_2', 'class-teacher'],
                     ['receipt', $landing['guides_school_finance'], $landing['guides_know_where_your_fees_stand'], $landing['guides_follow_payments_receipts_and_balances_without_losing'], 'guides_image_3', 'bursar'],
-                ] as [$icon, $label, $title, $description, $image, $role])<article class="guide-card"><div class="guide-photo"><img src="{{ \App\Models\LandingPageSetting::assetUrl($landing, $image) }}" alt="{{ $label }}" width="360" height="230" loading="lazy"><span class="guide-icon">@include('partials.landing-icon', ['name' =>$icon])</span></div><div class="guide-body"><span class="eyebrow">{{ $label }}</span><h3>{{ $title }}</h3><p>{{ $description }}</p><a class="text-link" href="{{ $landing['role_'.$role.'_link'] ?? route('login', ['demo' => $role]) }}">{{ $landing['guides_explore_the_demo'] }} @include('partials.landing-icon', ['name' =>'diagonal'])</a></div></article>@endforeach
+                ] as [$icon, $label, $title, $description, $image, $role])<article class="guide-card"><div class="guide-photo"><img src="{{ \App\Models\LandingPageSetting::assetUrl($landing, $image) }}" alt="{{ $label }}" width="360" height="230" loading="lazy"><span class="guide-icon">@include('partials.landing-icon', ['name' =>$icon])</span></div><div class="guide-body"><span class="eyebrow">{{ $label }}</span><h3>{{ $title }}</h3><p>{{ $description }}</p><a class="text-link" href="{{ $landing['role_'.$role.'_link'] ?? route('login', ['demo' => $role]) }}">{{ $landing['guides_explore_the_demo'] }}</a></div></article>@endforeach
             </div>
         </div>
     </section>
